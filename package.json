@@ -13,9 +13,6 @@
     "@google/generative-ai": "^0.24.1",
     "@hookform/resolvers": "^5.0.1",
     "@next/third-parties": "^15.3.1",
-    "@stytch/nextjs": "^21.4.1",
-    "@stytch/react": "^19.2.0",
-    "@stytch/vanilla-js": "^5.18.1",
     "@tsparticles/engine": "^3.8.1",
     "@tsparticles/react": "^3.0.0",
     "@tsparticles/slim": "^3.8.1",
@@ -34,7 +31,6 @@
     "react-hook-form": "^7.55.0",
     "react-router-dom": "^7.3.0",
     "react-signature-canvas": "^1.1.0-alpha.1",
-    "stytch": "^12.7.0",
     "typed.js": "^2.1.0",
     "zod": "^3.24.2"
   },

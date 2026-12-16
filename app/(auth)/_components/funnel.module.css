@@ -1,0 +1,150 @@
+/* Shared layout for the $89 funnel: /expedite, /checkout, /book. Composes globals; only funnel-specific layout here. */
+
+/* ---------- heading ---------- */
+.head { margin-bottom: 32px; }
+.head h1 { font-family: var(--d); font-weight: 700; letter-spacing: -0.04em; line-height: 1.04; font-size: clamp(30px, 3.2vw, 40px); color: var(--navy); }
+.head p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 600px; }
+.head p b { color: var(--navy); font-weight: 600; }
+.head :global(.chip) { margin-bottom: 16px; }
+
+.sec { margin-top: 40px; }
+.sec:first-of-type { margin-top: 0; }
+.h2 { font-family: var(--d); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 8px; }
+.sub { font-size: 15px; line-height: 1.6; color: var(--ink-2); margin-bottom: 18px; max-width: 600px; }
+
+/* ---------- three-up explainer (notices / levies / liens) ---------- */
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.three > div { padding: 18px; border-radius: 14px; background: var(--canvas); box-shadow: inset 0 0 0 1px var(--line); }
+.three b { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--navy); }
+.three b svg { color: var(--ink-3); }
+.three p { margin-top: 6px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+
+/* ---------- checklist ---------- */
+.checks { list-style: none; display: grid; gap: 10px; }
+.checks li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.checks li svg { margin-top: 3px; color: var(--teal); }
+
+/* ---------- numbered steps ---------- */
+.steps { list-style: none; display: grid; gap: 0; counter-reset: st; }
+.steps li { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 16px; padding-bottom: 22px; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before { content: ""; position: absolute; left: 17.5px; top: 40px; bottom: 4px; width: 1px; background: var(--line); }
+.steps li:last-child::before { display: none; }
+.stepN { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-family: var(--d); font-weight: 700; font-size: 15px; color: var(--blue); background: var(--blue-50); box-shadow: inset 0 0 0 1px var(--blue-100); }
+.steps b { display: block; font-size: 15.5px; font-weight: 600; color: var(--navy); padding-top: 6px; }
+.steps p { margin-top: 4px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.steps .note { margin-top: 10px; }
+
+/* ---------- price / pay block ---------- */
+.pay { margin-top: 40px; padding: 24px 26px; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--sh-2); background: #fff; }
+.payTop { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.price { display: flex; align-items: baseline; gap: 10px; }
+.price b { font-family: var(--m); font-weight: 500; font-size: 40px; letter-spacing: -0.03em; color: var(--navy); line-height: 1; }
+.price span { font-size: 14px; color: var(--ink-3); }
+.payName { font-size: 13.5px; font-weight: 600; color: var(--ink-3); margin-bottom: 8px; }
+.payActions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 20px; }
+.fine { margin-top: 16px; }
+
+/* ---------- order summary (checkout) ---------- */
+.order { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-bottom: 28px; }
+.orderTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 18px 20px; background: var(--canvas); border-bottom: 1px solid var(--line); }
+.orderTop b { display: block; font-size: 16px; font-weight: 600; color: var(--navy); }
+.orderTop small { display: block; font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+.orderTop .amt { font-family: var(--m); font-size: 16px; color: var(--navy); white-space: nowrap; }
+.orderBody { padding: 16px 20px; }
+.orderBody .checks li { font-size: 14px; }
+.orderTotal { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 20px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--navy); }
+.orderTotal span:last-child { font-family: var(--m); font-weight: 500; font-size: 18px; }
+.orderTotal small { font-weight: 400; color: var(--ink-3); font-size: 13px; margin-left: 6px; }
+
+.cardWrap { position: relative; }
+.cardWrap :global(.input) { padding-right: 52px; }
+.cardBrand { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 700; color: var(--ink-3); letter-spacing: 0.02em; pointer-events: none; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.secure { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.5; color: var(--ink-3); margin-top: 18px; }
+.secure svg { flex: none; margin-top: 1px; color: var(--teal); }
+.spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.4); border-top-color: #fff; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2s; } }
+
+/* ---------- receipt / summary rows ---------- */
+.rows { display: grid; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.rows > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 16px; font-size: 14px; color: var(--ink-3); }
+.rows > div + div { border-top: 1px solid var(--line-2); }
+.rows b { font-weight: 500; color: var(--navy); text-align: right; }
+.rows .mono { font-size: 13.5px; }
+
+/* ---------- booking ---------- */
+.host { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; background: var(--canvas); box-shadow: inset 0 0 0 1px var(--line); margin-bottom: 28px; }
+.host :global(.avatar) { width: 48px; height: 48px; font-size: 15px; }
+.hostText b { display: block; font-size: 15.5px; font-weight: 600; color: var(--navy); }
+.hostText span { display: block; font-size: 13.5px; color: var(--ink-3); margin-top: 1px; }
+.hostMeta { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+
+.legend { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 12px; padding: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; }
+.legend small { font-weight: 400; color: var(--ink-3); font-size: 13px; }
+.fs { border: 0; padding: 0; margin: 0; min-width: 0; }
+.fs + .fs { margin-top: 28px; }
+
+.days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.choice { position: relative; display: block; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice > span { display: grid; place-items: center; gap: 2px; min-height: 44px; padding: 8px 6px; border-radius: 11px; text-align: center; background: #fff; box-shadow: inset 0 0 0 1px var(--line), var(--sh-1); cursor: pointer; transition: box-shadow 0.15s, background 0.15s, color 0.15s; font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.choice > span:hover { box-shadow: inset 0 0 0 1px #cdd4e4, var(--sh-1); }
+.choice input:checked + span { background: var(--blue-50); color: var(--blue-700); box-shadow: inset 0 0 0 1.5px var(--blue); }
+.choice input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.choice input:disabled + span { background: var(--canvas); color: var(--ink-4); box-shadow: inset 0 0 0 1px var(--line-2); cursor: not-allowed; text-decoration: line-through; text-decoration-color: var(--ink-4); }
+.day > span { min-height: 64px; }
+.day small { font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.day em { font-style: normal; font-family: var(--d); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; color: var(--navy); line-height: 1.1; }
+.day input:checked + span small, .day input:checked + span em { color: var(--blue-700); }
+.slot > span { font-family: var(--m); font-size: 13.5px; }
+
+.methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.method > span { grid-template-columns: 22px 1fr; place-items: initial; align-items: center; text-align: left; gap: 10px; padding: 12px 14px; min-height: 56px; }
+.method > span b { display: block; font-size: 14.5px; font-weight: 600; color: var(--navy); }
+.method > span i { display: block; font-style: normal; font-size: 12.5px; color: var(--ink-3); font-weight: 400; }
+.method svg { color: var(--ink-3); }
+.method input:checked + span svg { color: var(--blue); }
+
+.confirmBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line-2); }
+.confirmBar p { font-size: 14px; color: var(--ink-3); }
+.confirmBar p b { color: var(--navy); font-weight: 600; }
+
+.booked { padding: 22px 24px; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--sh-2); }
+.bookedWhen { font-family: var(--d); font-weight: 700; font-size: 26px; letter-spacing: -0.03em; line-height: 1.15; color: var(--navy); }
+.bookedSub { margin-top: 6px; font-size: 14.5px; color: var(--ink-2); }
+.bookedRows { margin-top: 18px; }
+
+.gate { text-align: left; }
+.markMint, .markBlue { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 24px; }
+.markMint { background: var(--mint); color: var(--teal); box-shadow: inset 0 0 0 1px var(--mint-line); }
+.markBlue { background: var(--blue-50); color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue-100); }
+
+.banner { margin-bottom: 28px; }
+.banner b { font-weight: 600; }
+
+/* dark aside: price card */
+.asidePrice { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+.asidePrice b { font-family: var(--m); font-weight: 500; font-size: 34px; color: #fff; letter-spacing: -0.03em; }
+.asidePrice span { font-size: 13.5px; color: var(--tx-3); }
+
+@media (max-width: 760px) {
+  .three { grid-template-columns: 1fr; }
+  .grid3 { grid-template-columns: 1fr 1fr; }
+  .grid3 > :first-child { grid-column: span 2; }
+  .pay { padding: 20px; }
+  .payActions :global(.btn) { width: 100%; white-space: normal; height: auto; min-height: 52px; padding-top: 12px; padding-bottom: 12px; text-align: center; }
+  .payActions { flex-direction: column; align-items: stretch; }
+  .days { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .day > span { min-height: 58px; padding: 6px 2px; }
+  .day em { font-size: 18px; }
+  .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .methods { grid-template-columns: 1fr; }
+  .host { flex-wrap: wrap; }
+  .hostMeta { margin-left: 62px; justify-content: flex-start; }
+  .confirmBar :global(.btn-row) { width: 100%; }
+  .confirmBar :global(.btn) { flex: 1; }
+  .bookedActions > :first-child { width: 100%; }
+}

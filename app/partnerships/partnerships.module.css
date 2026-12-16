@@ -1,0 +1,45 @@
+.whoSec { padding-top: 48px; }
+.who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.whoCard { display: flex; flex-direction: column; gap: 12px; padding: 30px; }
+.whoCard h3 { color: var(--navy); margin-top: 10px; }
+.whoCard :global(.chip) { align-self: flex-start; margin-top: auto; }
+.whoCard :global(.body) { margin-bottom: 10px; }
+.whoIc { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--blue-50); color: var(--blue); }
+
+.how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
+.steps { list-style: none; margin-top: 40px; display: grid; border-top: 1px solid var(--navy); }
+.steps li { display: flex; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--mint-line); }
+.steps b { display: block; font-family: var(--d); font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: var(--navy); }
+.steps p { font-size: 15px; color: var(--ink-2); line-height: 1.55; margin-top: 4px; }
+.stepN { font-family: var(--d); font-weight: 800; font-size: 34px; letter-spacing: -0.05em; line-height: 1; color: var(--teal); min-width: 28px; }
+
+.frag { position: relative; }
+.fragCard { padding: 24px; box-shadow: var(--sh-2); }
+.fragHead { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.fragRows { display: grid; }
+.fragRows > div { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line-2); }
+.fragName { font-weight: 600; color: var(--navy); font-size: 14.5px; flex: 1; min-width: 0; }
+.fragFoot { padding-top: 14px; font-size: 12.5px; color: var(--ink-3); }
+
+.contact { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr); gap: 72px; align-items: start; }
+.facts { list-style: none; display: grid; gap: 14px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+.facts li { display: flex; gap: 12px; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+.facts svg { color: var(--teal); flex: none; margin-top: 1px; }
+
+.form { padding: 36px; box-shadow: var(--sh-2); }
+.opt { font-weight: 400; color: var(--ink-3); }
+.formFoot { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line-2); }
+.formFoot a { color: var(--blue); font-weight: 600; }
+.done { display: grid; gap: 12px; justify-items: start; }
+.done h3 { color: var(--navy); }
+.doneIc { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--mint); color: var(--teal); box-shadow: inset 0 0 0 1px var(--mint-line); }
+
+@media (max-width: 1000px) {
+  .who { grid-template-columns: 1fr; }
+  .how, .contact { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 640px) {
+  .form { padding: 22px; }
+  .whoCard { padding: 24px; }
+  .fragRows > div { flex-wrap: wrap; }
+}

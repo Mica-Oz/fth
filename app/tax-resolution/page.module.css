@@ -1,0 +1,98 @@
+/* ───────── who qualifies ───────── */
+.qual { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 620px); gap: 80px; align-items: start; }
+.threshold { border-top: 4px solid var(--navy); padding-top: 18px; }
+.thLabel { font-size: 14px; font-weight: 600; color: var(--ink-3); }
+.thFig { font-family: var(--d); font-weight: 700; letter-spacing: -0.06em; line-height: 0.9; font-variant-numeric: tabular-nums; color: var(--navy); font-size: clamp(80px, 11vw, 168px); margin-top: 18px; }
+.thFig sup { font-size: 0.38em; vertical-align: 1.2em; color: var(--ink-4); margin-right: 4px; font-weight: 600; }
+.thFig span { color: var(--blue); }
+.qualCopy h2 { margin-bottom: 16px; }
+.qualList { list-style: none; margin-top: 24px; border-top: 1px solid var(--line); }
+.qualList li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+.qualList svg { color: var(--teal); margin-top: 3px; }
+@media (max-width: 1000px) {
+  .qual { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* ───────── options ───────── */
+.opts { display: grid; gap: 16px; }
+.opt { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 32px; box-shadow: var(--sh-1); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px 56px; }
+.optHead { grid-column: 1 / -1; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.optIc { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--blue-50); color: var(--blue); flex: none; }
+.optChip { margin-left: auto; }
+.optWhat { font-size: 17px; line-height: 1.55; color: var(--navy); letter-spacing: -0.005em; }
+.optDl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.optDl dt { font-size: 13px; font-weight: 600; color: var(--ink-3); margin-bottom: 6px; }
+.optDl dd { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+.optDl div + div { border-left: 1px solid var(--line); padding-left: 24px; }
+@media (max-width: 1100px) {
+  .opt { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .opt { padding: 22px; }
+  .optChip { margin-left: 0; }
+  .optDl { grid-template-columns: 1fr; gap: 16px; }
+  .optDl div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+}
+
+/* ───────── process ───────── */
+.proc { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
+.proc li { position: relative; padding-top: 0; }
+.proc li::before { content: ""; position: absolute; top: 22px; left: 56px; right: -20px; height: 1px; background: var(--blue-200); }
+.proc li:last-child::before { display: none; }
+.procTop { display: flex; align-items: center; gap: 12px; position: relative; }
+.procIc { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; box-shadow: 0 0 0 6px #fff, 0 0 0 7px var(--blue-100); position: relative; z-index: 1; }
+.procN { font-size: 13px; font-weight: 600; color: var(--blue); background: #fff; padding-right: 10px; position: relative; z-index: 1; }
+.proc h3 { margin-top: 24px; }
+.proc p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); max-width: 300px; }
+@media (max-width: 1000px) {
+  .proc { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
+  .proc li:nth-child(2)::before { display: none; }
+}
+@media (max-width: 640px) {
+  .proc { grid-template-columns: 1fr; gap: 0; }
+  .proc li { padding: 0 0 32px 64px; }
+  .proc li::before { display: block; top: 44px; bottom: 0; left: 22px; right: auto; width: 1px; height: auto; }
+  .proc li:nth-child(2)::before { display: block; }
+  .proc li:last-child::before { display: none; }
+  .procTop { position: absolute; left: 0; top: 0; }
+  .procN { display: none; }
+  .proc h3 { margin-top: 10px; }
+}
+
+/* ───────── professionals ───────── */
+.pro { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; padding: 48px; align-items: center; }
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--dl); }
+.roles h3 { color: #fff; }
+.roles p { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--tx-2); }
+.card { background: #fff; color: var(--ink); border-radius: 18px; padding: 24px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6); }
+.cardTop { display: flex; gap: 14px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.cardTop b { display: block; font-size: 16px; color: var(--navy); font-weight: 600; }
+.cardTop span { font-size: 13px; color: var(--ink-3); }
+.cardList { list-style: none; display: grid; gap: 10px; margin-top: 16px; font-size: 14px; color: var(--ink-2); }
+.cardList li { display: flex; gap: 10px; align-items: center; }
+.cardList svg { color: var(--teal); flex: none; }
+@media (max-width: 1000px) {
+  .pro { grid-template-columns: 1fr; padding: 36px; }
+  .card { max-width: 420px; }
+}
+@media (max-width: 640px) {
+  .pro { padding: 24px; }
+  .roles { grid-template-columns: 1fr; }
+}
+
+/* ───────── honest + book ───────── */
+.honest { display: grid; grid-template-columns: minmax(0, 440px) 1fr; gap: 80px; align-items: start; }
+.wont { list-style: none; border-top: 1px solid var(--navy); }
+.wont li { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.wont b { font-size: 18px; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; }
+.wont span { font-size: 15px; color: var(--ink-2); line-height: 1.6; }
+.book { margin-top: 72px; display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 36px 40px; }
+.book > div:first-child { max-width: 560px; }
+@media (max-width: 1000px) {
+  .honest { grid-template-columns: 1fr; gap: 32px; }
+  .book { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .book { padding: 24px; margin-top: 48px; }
+  .book :global(.btn) { width: 100%; }
+}

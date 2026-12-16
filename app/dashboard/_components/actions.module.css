@@ -1,0 +1,14 @@
+.wrap { position: relative; display: flex; gap: 10px; flex-wrap: wrap; }
+.pop {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 10; width: 340px; max-width: calc(100vw - 40px);
+  padding: 20px; border-radius: 16px; background: #fff; color: var(--navy);
+  border: 1px solid var(--line); box-shadow: var(--sh-2);
+}
+.head { font-family: var(--d); font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+.okHead { display: flex; align-items: center; gap: 8px; font-family: var(--d); font-size: 17px; font-weight: 600; color: var(--teal-ink); }
+.okHead svg { width: 18px; height: 18px; }
+.text { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); margin-top: 6px; }
+.text b { color: var(--navy); font-weight: 600; word-break: break-all; }
+@media (max-width: 760px) {
+  .pop { left: 0; right: auto; }
+}
