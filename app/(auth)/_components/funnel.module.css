@@ -5,7 +5,7 @@
 .head h1 { font-family: var(--d); font-weight: 700; letter-spacing: -0.04em; line-height: 1.04; font-size: clamp(30px, 3.2vw, 40px); color: var(--navy); }
 .head p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 600px; }
 .head p b { color: var(--navy); font-weight: 600; }
-.head :global(.chip) { margin-bottom: 16px; }
+.head :global(.chip), .head .hotFlag { margin-bottom: 16px; }
 
 .sec { margin-top: 40px; }
 .sec:first-of-type { margin-top: 0; }
@@ -13,35 +13,53 @@
 .sub { font-size: 15px; line-height: 1.6; color: var(--ink-2); margin-bottom: 18px; max-width: 600px; }
 
 /* ---------- three-up explainer (notices / levies / liens) ---------- */
-.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.three > div { padding: 18px; border-radius: 14px; background: var(--canvas); box-shadow: inset 0 0 0 1px var(--line); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.three > div { padding: 14px 16px; border-radius: 14px; background: var(--amber-50); box-shadow: inset 0 0 0 1px var(--amber-100); }
 .three b { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--navy); }
-.three b svg { color: var(--ink-3); }
-.three p { margin-top: 6px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.three b svg { color: var(--amber-ink); }
+.three p { margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
 
 /* ---------- checklist ---------- */
 .checks { list-style: none; display: grid; gap: 10px; }
 .checks li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 .checks li svg { margin-top: 3px; color: var(--teal); }
 
-/* ---------- numbered steps ---------- */
-.steps { list-style: none; display: grid; gap: 0; counter-reset: st; }
-.steps li { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 16px; padding-bottom: 22px; }
-.steps li:last-child { padding-bottom: 0; }
-.steps li::before { content: ""; position: absolute; left: 17.5px; top: 40px; bottom: 4px; width: 1px; background: var(--line); }
-.steps li:last-child::before { display: none; }
-.stepN { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-family: var(--d); font-weight: 700; font-size: 15px; color: var(--blue); background: var(--blue-50); box-shadow: inset 0 0 0 1px var(--blue-100); }
-.steps b { display: block; font-size: 15.5px; font-weight: 600; color: var(--navy); padding-top: 6px; }
-.steps p { margin-top: 4px; font-size: 14px; line-height: 1.55; color: var(--ink-2); }
-.steps .note { margin-top: 10px; }
+/* ---------- how it works, one line per step ---------- */
+.mini { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 28px; }
+.mini li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 600; color: var(--navy); }
+.stepN { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--d); font-weight: 700; font-size: 14px; color: var(--blue); background: var(--blue-50); box-shadow: inset 0 0 0 1px var(--blue-100); }
+.miniFine { margin-top: 14px; }
 
-/* ---------- price / pay block ---------- */
-.pay { margin-top: 40px; padding: 24px 26px; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--sh-2); background: #fff; }
-.payTop { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.price { display: flex; align-items: baseline; gap: 10px; }
-.price b { font-family: var(--m); font-weight: 500; font-size: 40px; letter-spacing: -0.03em; color: var(--navy); line-height: 1; }
-.price span { font-size: 14px; color: var(--ink-3); }
-.payName { font-size: 13.5px; font-weight: 600; color: var(--ink-3); margin-bottom: 8px; }
+/* ---------- the $89 offer card: dark, amber-edged, used on /start (done) and /expedite ---------- */
+.hot { position: relative; overflow: hidden; padding: 28px 28px 26px; border-radius: 20px; color: var(--tx);
+  background: radial-gradient(110% 130% at 100% 0%, rgba(242, 165, 22, 0.26), transparent 58%), linear-gradient(160deg, var(--night-3), var(--night));
+  box-shadow: 0 0 0 1.5px rgba(242, 165, 22, 0.6), 0 26px 50px -20px rgba(10, 23, 99, 0.6); }
+.hot::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--amber), #ff7a3d); }
+.hotHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.hotFlag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; background: var(--amber); color: #3a2300; font-size: 12px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; }
+.hotFlag i { width: 8px; height: 8px; border-radius: 50%; background: #b3261e; animation: hotPulse 1.6s ease-out infinite; }
+@keyframes hotPulse { 0% { box-shadow: 0 0 0 0 rgba(179, 38, 30, 0.6); } 100% { box-shadow: 0 0 0 8px rgba(179, 38, 30, 0); } }
+@media (prefers-reduced-motion: reduce) { .hotFlag i { animation: none; } }
+.hotPrice { display: flex; align-items: baseline; gap: 8px; }
+.hotPrice b { font-family: var(--m); font-weight: 600; font-size: 44px; letter-spacing: -0.04em; line-height: 1; color: #fff; }
+.hotPrice small { font-size: 13.5px; color: var(--tx-2); }
+.hotTitle { margin-top: 18px; font-family: var(--d); font-weight: 700; font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1; letter-spacing: -0.035em; color: #fff; }
+.hotText { margin-top: 10px; font-size: 15.5px; line-height: 1.55; color: var(--tx-2); max-width: 560px; }
+.hotText b { color: #fff; font-weight: 600; }
+.hotGets { list-style: none; display: grid; gap: 8px; margin-top: 18px; }
+.hotGets li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; font-size: 15px; line-height: 1.45; color: var(--tx); }
+.hotGets svg { margin-top: 3px; color: var(--amber); }
+.hotActions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 24px; }
+.hotCta { color: #2a1800; background: linear-gradient(180deg, #ffc857 0%, var(--amber) 100%); font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 0 1px #c98200, 0 0 34px -6px rgba(242, 165, 22, 0.8), 0 12px 28px -10px rgba(242, 165, 22, 0.8); }
+.hotCta:hover { background: linear-gradient(180deg, #ffd476 0%, #f7b02e 100%); }
+.hotSkip { font-size: 14.5px; font-weight: 500; color: var(--tx-2); text-decoration: underline; text-underline-offset: 3px; }
+.hotSkip:hover { color: #fff; }
+.hotFine { margin-top: 18px; font-size: 12.5px; line-height: 1.5; color: var(--tx-3); }
+.hotName { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--tx-3); margin-top: 18px; }
+.gap { margin-top: 28px; }
+
+/* ---------- pay actions / fine print (book, checkout) ---------- */
 .payActions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 20px; }
 .fine { margin-top: 16px; }
 
@@ -56,6 +74,16 @@
 .orderTotal { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 20px; border-top: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--navy); }
 .orderTotal span:last-child { font-family: var(--m); font-weight: 500; font-size: 18px; }
 .orderTotal small { font-weight: 400; color: var(--ink-3); font-size: 13px; margin-left: 6px; }
+
+/* express pay (Apple Pay / Google Pay) */
+.wallets { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wallet { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 52px; border: 0; border-radius: 12px; background: #fff; color: #1f1f1f; font-family: var(--u); font-size: 19px; font-weight: 500; letter-spacing: -0.01em; cursor: pointer; box-shadow: inset 0 0 0 1px #747775; transition: transform 0.12s ease, opacity 0.15s; }
+.wallet:active { transform: translateY(1px); }
+.wallet[disabled] { opacity: 0.45; cursor: not-allowed; }
+.wallet:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.walletDark { background: #000; color: #fff; box-shadow: none; }
+.or { display: flex; align-items: center; gap: 14px; margin: 22px 0; font-size: 13px; color: var(--ink-3); }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
 .cardWrap { position: relative; }
 .cardWrap :global(.input) { padding-right: 52px; }
@@ -101,13 +129,6 @@
 .day input:checked + span small, .day input:checked + span em { color: var(--blue-700); }
 .slot > span { font-family: var(--m); font-size: 13.5px; }
 
-.methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.method > span { grid-template-columns: 22px 1fr; place-items: initial; align-items: center; text-align: left; gap: 10px; padding: 12px 14px; min-height: 56px; }
-.method > span b { display: block; font-size: 14.5px; font-weight: 600; color: var(--navy); }
-.method > span i { display: block; font-style: normal; font-size: 12.5px; color: var(--ink-3); font-weight: 400; }
-.method svg { color: var(--ink-3); }
-.method input:checked + span svg { color: var(--blue); }
-
 .confirmBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line-2); }
 .confirmBar p { font-size: 14px; color: var(--ink-3); }
 .confirmBar p b { color: var(--navy); font-weight: 600; }
@@ -134,14 +155,17 @@
   .three { grid-template-columns: 1fr; }
   .grid3 { grid-template-columns: 1fr 1fr; }
   .grid3 > :first-child { grid-column: span 2; }
-  .pay { padding: 20px; }
+  .mini { grid-template-columns: 1fr; }
   .payActions :global(.btn) { width: 100%; white-space: normal; height: auto; min-height: 52px; padding-top: 12px; padding-bottom: 12px; text-align: center; }
   .payActions { flex-direction: column; align-items: stretch; }
+  .hot { padding: 22px 20px; }
+  .hotPrice b { font-size: 38px; }
+  .hotActions { flex-direction: column; align-items: stretch; text-align: center; }
+  .hotCta { width: 100%; white-space: normal; height: auto; min-height: 52px; padding-top: 12px; padding-bottom: 12px; }
   .days { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .day > span { min-height: 58px; padding: 6px 2px; }
   .day em { font-size: 18px; }
   .slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .methods { grid-template-columns: 1fr; }
   .host { flex-wrap: wrap; }
   .hostMeta { margin-left: 62px; justify-content: flex-start; }
   .confirmBar :global(.btn-row) { width: 100%; }

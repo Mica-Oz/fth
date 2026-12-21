@@ -4,8 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Icon from "@/app/ui/Icon";
 import a from "./actions.module.css";
 
-/** Download (simulated) + share with spouse. Sits in the dark report header. */
-export default function ReportActions({ share = true }: { share?: boolean }) {
+/**
+ * Download (simulated) + share with spouse. Sits in the dark report header.
+ * `share` is off everywhere for now (Dec 2026); pass share to bring it back.
+ * `download` is off for the free summary and the public sample: the PDF comes with the paid full report.
+ */
+export default function ReportActions({ share = false, download = true }: { share?: boolean; download?: boolean }) {
   const [dl, setDl] = useState<"idle" | "busy" | "done">("idle");
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
@@ -43,12 +47,16 @@ export default function ReportActions({ share = true }: { share?: boolean }) {
     setSent(email);
   };
 
+  if (!download && !share) return null;
+
   return (
     <div className={a.wrap} ref={box}>
-      <button className="btn btn-ghost btn-sm" onClick={() => setDl("busy")} disabled={dl === "busy"} aria-live="polite">
-        <Icon name={dl === "done" ? "check" : "download"} />
-        {dl === "idle" ? "Download PDF" : dl === "busy" ? "Preparing PDF…" : "PDF downloaded"}
-      </button>
+      {download && (
+        <button className="btn btn-ghost btn-sm" onClick={() => setDl("busy")} disabled={dl === "busy"} aria-live="polite">
+          <Icon name={dl === "done" ? "check" : "download"} />
+          {dl === "idle" ? "Download PDF" : dl === "busy" ? "Preparing PDF…" : "PDF downloaded"}
+        </button>
+      )}
       {share && (
         <button className="btn btn-ghost btn-sm" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           <Icon name="users" /> Share with spouse

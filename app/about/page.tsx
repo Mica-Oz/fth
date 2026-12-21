@@ -132,8 +132,8 @@ export default function AboutPage() {
                 <span className="tile-label">How we make money</span>
                 <h3 className="tile-title" style={{ marginTop: 12 }}>The report is free because some people want help afterward</h3>
                 <p className="tile-text">
-                  Your filing record, total balance and compliance status are free. Some people add the full detail and a strategy meeting
-                  for a one-time $89, and some go on to work with Legal Tax Defense — that&apos;s what pays for the free reports.
+                  Your filing record, total balance and compliance status are free. Some people add the full detail and a strategy call
+                  for a one-time $49, and some go on to work with Legal Tax Defense — that&apos;s what pays for the free reports.
                   You&apos;re never required to buy anything or hire anyone.
                 </p>
               </div>

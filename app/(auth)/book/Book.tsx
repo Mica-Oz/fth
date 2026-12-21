@@ -64,11 +64,7 @@ export default function Book() {
   const [fromCheckout, setFromCheckout] = useState(false);
   const [day, setDay] = useState<string | null>(null);
   const [time, setTime] = useState<string | null>(null);
-  const [method, setMethod] = useState<"phone" | "video">("phone");
-  // restore the saved call type after a reload
-  useEffect(() => {
-    if (proto.consult?.method) setMethod(proto.consult.method);
-  }, [proto.consult?.method]);
+  const method = "phone" as const; // strategy calls are phone only
   const [phone, setPhone] = useState("");
   const [note, setNote] = useState("");
   const [phoneErr, setPhoneErr] = useState<string | undefined>();
@@ -110,7 +106,7 @@ export default function Book() {
   const confirm = async () => {
     const slot = slotAt(day, time);
     if (!day || !time || !slot) return;
-    if (method === "phone" && phone.replace(/\D/g, "").length !== 10) {
+    if (phone.replace(/\D/g, "").length !== 10) {
       setPhoneErr("Enter a 10-digit phone number");
       return;
     }
@@ -137,9 +133,9 @@ export default function Book() {
 
   const aside = (
     <>
-      <h2 className={auth.asideTitle}>{paid ? "Talk it through with a specialist" : "Strategy calls come with the $89 plan"}</h2>
+      <h2 className={auth.asideTitle}>{paid ? "Talk it through with a specialist" : "Strategy calls come with the full report"}</h2>
       <p className={auth.asideLede}>
-        Thirty minutes, by phone or video. Bring any IRS letters you have. Your specialist will already have your intake answers.
+        Thirty minutes, by phone. Bring any IRS letters you have. Your specialist will already have your intake answers.
       </p>
       <div className={auth.asideBlock}>
         <div className={auth.asideLabel}>On the call</div>
@@ -167,7 +163,7 @@ export default function Book() {
     </>
   );
 
-  const strip = <StripLine title={c && !editing ? "Your strategy call" : "Book your strategy call"} note="30 minutes · phone or video · Central Time" />;
+  const strip = <StripLine title={c && !editing ? "Your strategy call" : "Book your strategy call"} note="30 minutes · by phone · Central Time" />;
 
   if (!proto.ready) return <AuthShell wide aside={aside} strip={strip}>{null}</AuthShell>;
 
@@ -192,7 +188,7 @@ export default function Book() {
           <div className={f.head}>
             <h1>Book a strategy call with a tax specialist</h1>
             <p>
-              Strategy calls are part of the {OFFER.priceLabel} plan. It also unlocks every year of your report in full. Your free report stays
+              Strategy calls come with the {OFFER.unlock.priceLabel} full report. It unlocks every year of your report in full. Your free report stays
               free either way.
             </p>
           </div>
@@ -206,7 +202,7 @@ export default function Book() {
           </ul>
           <div className={f.payActions}>
             <Link href="/checkout?plan=unlock" className="btn btn-primary btn-lg">
-              Unlock for {OFFER.priceLabel} <Icon name="arrow" />
+              Unlock for {OFFER.unlock.priceLabel} <Icon name="arrow" />
             </Link>
             <Link href="/dashboard" className="btn btn-secondary btn-lg">
               Back to my dashboard
@@ -224,13 +220,13 @@ export default function Book() {
             <p>
               {justBooked
                 ? `We sent the details to your email and will text a reminder the day before.`
-                : `${c.specialist} will ${method === "video" ? "send a video link" : "call you"} at the time below.`}
+                : `${c.specialist} will call you at the time below.`}
             </p>
           </div>
           <div className={f.booked}>
             <div className={f.bookedWhen}>{longDay(c.date)}</div>
             <div className={f.bookedSub}>
-              <span className="mono">{c.time}</span> · 30 minutes · {method === "video" ? "Video call" : "Phone call"}
+              <span className="mono">{c.time}</span> · 30 minutes · Phone call
             </div>
             <div className={`${f.rows} ${f.bookedRows}`}>
               <div>
@@ -240,8 +236,8 @@ export default function Book() {
                 </b>
               </div>
               <div>
-                <span>{method === "video" ? "Link sent to" : "We'll call"}</span>
-                <b className="mono">{method === "video" ? proto.user.email : phone || proto.user.phone}</b>
+                <span>We&apos;ll call</span>
+                <b className="mono">{phone || proto.user.phone}</b>
               </div>
               {proto.hold === "requested" && (
                 <div>
@@ -397,29 +393,6 @@ export default function Book() {
                 Choose a day above to see open times.
               </p>
             )}
-          </fieldset>
-
-          <fieldset className={f.fs}>
-            <legend className={f.legend}>How should we meet?</legend>
-            <div className={f.methods}>
-              {(
-                [
-                  ["phone", "phone", "Phone call", "We call you"],
-                  ["video", "eye", "Video call", "We email you a link"],
-                ] as const
-              ).map(([id, icon, title, sub]) => (
-                <label key={id} className={`${f.choice} ${f.method}`}>
-                  <input type="radio" name="method" value={id} checked={method === id} onChange={() => setMethod(id)} />
-                  <span>
-                    <Icon name={icon} size={18} />
-                    <span>
-                      <b>{title}</b>
-                      <i>{sub}</i>
-                    </span>
-                  </span>
-                </label>
-              ))}
-            </div>
           </fieldset>
 
           <div className={f.fs} style={{ marginTop: 28 }}>

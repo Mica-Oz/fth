@@ -162,14 +162,5 @@
 }
 
 /* ---------- expedite offer on the done step ---------- */
-.offer { margin: 4px 0 40px; padding: 24px 26px 26px; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: var(--sh-2); }
-.offerHead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.offerPrice { font-size: 13.5px; color: var(--ink-3); }
-.offerPrice b { font-family: var(--m); font-weight: 500; font-size: 15px; color: var(--navy); margin-right: 4px; }
-.offerTitle { margin-top: 14px; font-family: var(--d); font-weight: 700; font-size: 24px; line-height: 1.15; letter-spacing: -0.03em; color: var(--navy); }
-.offerText { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--ink-2); max-width: 580px; }
+.offer { margin: 4px 0 40px; }
 .nextTitle { font-family: var(--d); font-weight: 600; font-size: 18px; letter-spacing: -0.015em; color: var(--navy); margin-bottom: 18px; }
-@media (max-width: 760px) {
-  .offer { padding: 20px; }
-  .offer :global(.btn-row) { flex-direction: column; align-items: stretch; }
-}

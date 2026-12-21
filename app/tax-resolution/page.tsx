@@ -65,7 +65,7 @@ const OPTIONS: {
 
 const PROCESS = [
   { icon: "doc", title: "Your free report", text: "Your transcripts show what's owed, which years are open, and your collection deadlines. This is the starting point — no guessing." },
-  { icon: "phone", title: "A strategy meeting", text: `A tax specialist goes over your full report and your situation with you. It's part of the optional ${OFFER.priceLabel}, offered after you sign up.` },
+  { icon: "phone", title: "A strategy call", text: `A tax specialist goes over your full report and your situation with you. It's part of the optional ${OFFER.unlock.priceLabel}, offered after you sign up.` },
   { icon: "pen", title: "A written plan, quoted separately", text: "Which option fits, why the others don't, what it costs and roughly how long it takes — in writing, before you agree to anything." },
   { icon: "shieldCheck", title: "Representation", text: "If you go ahead, your specialist files a power of attorney (Form 2848) and deals with the IRS for you, through to resolution." },
 ];
@@ -121,7 +121,7 @@ export default function TaxResolution() {
               <div className="notice notice-blue" style={{ marginTop: 28 }}>
                 <Icon name="info" />
                 <span>
-                  The sample report owes {usd(totals.balance)} across three years with two unfiled — a typical case for a strategy meeting.
+                  The sample report owes {usd(totals.balance)} across three years with two unfiled — a typical case for a strategy call.
                 </span>
               </div>
             </div>
@@ -268,7 +268,7 @@ export default function TaxResolution() {
               <li>
                 <b>We won&apos;t charge for a plan you haven&apos;t seen.</b>
                 <span>
-                  Your report summary is free. The strategy meeting is part of the optional {OFFER.priceLabel}. Resolution fees are quoted
+                  Your report summary is free. The strategy call is part of the optional {OFFER.unlock.priceLabel}. Resolution fees are quoted
                   separately, in writing, before any work begins.
                 </span>
               </li>
@@ -286,7 +286,7 @@ export default function TaxResolution() {
               <div>
                 <h2 className="h2">Start with your free report</h2>
                 <p className="body" style={{ marginTop: 10 }}>
-                  Once you&apos;ve signed up you can book a strategy meeting with a tax specialist for a one-time {OFFER.priceLabel}, or
+                  Once you&apos;ve signed up you can book a strategy call with a tax specialist for a one-time {OFFER.unlock.priceLabel}, or
                   just keep the free report. Questions first? Call us.
                 </p>
               </div>

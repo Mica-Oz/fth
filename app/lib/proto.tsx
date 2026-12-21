@@ -26,7 +26,7 @@ export interface Consult {
   date: string; // ISO date
   time: string; // display, e.g. "11:00 AM CT"
   specialist: string;
-  method?: "phone" | "video";
+  method?: "phone";
   /** Live mode only: the Resolve Core booking id and ISO start. */
   bookingId?: string;
   start?: string;
@@ -40,7 +40,7 @@ export interface ProtoState {
   reportViewed: boolean;
   /** Estimated amount owed range chosen in the /start financial snapshot (see app/(auth)/start/model.ts). */
   owedRange: string | null;
-  /** The one paid product ($89). Null until purchased. Paying unlocks the full report + strategy call. */
+  /** The paid product bought ($89 expedite or $49 unlock). Null until purchased. Paying unlocks the full report + strategy call. */
   purchase: Purchase | null;
   /** Strategy call booked after purchase. */
   consult: Consult | null;

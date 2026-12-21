@@ -148,7 +148,7 @@ const GETS: Record<string, Handler> = {
     if (!ctx.session) return needSession();
     try {
       const now = new Date();
-      const to = new Date(now.getTime() + 21 * 86400_000);
+      const to = new Date(now.getTime() + 7 * 86400_000);
       const av = await call<C.AvailabilityResponse>(ctx, "GET", "/v1/bookings/availability", undefined, { from: now.toISOString(), to: to.toISOString() });
       return json({ ok: true, availability: toAvailability(av), specialists: av.specialists.map((s) => ({ id: s.id, name: s.name, title: s.title })) });
     } catch (e) {
@@ -163,6 +163,12 @@ const GETS: Record<string, Handler> = {
     try {
       const c = await myCase(ctx);
       if (!c) return json({ ok: false, error: "No case yet." }, 404);
+      // the report file comes with the paid full report; unpaid clients get the on-screen summary only
+      const docs = await all(call<C.Page<C.Document>>(ctx, "GET", `/v1/cases/${enc(c.id)}/documents`));
+      if (docs.find((x) => x.id === id)?.kind === "report") {
+        const payments = await all(call<C.Page<C.Payment>>(ctx, "GET", `/v1/cases/${enc(c.id)}/payments`));
+        if (!payments.some((x) => x.status === "succeeded")) return NextResponse.redirect(new URL("/checkout?plan=unlock", ctx.req.url));
+      }
       const r = await call<{ download: C.PresignedUrl }>(ctx, "GET", `/v1/cases/${enc(c.id)}/documents/${enc(id)}/download`);
       return NextResponse.redirect(r.download.url, 302);
     } catch (e) {

@@ -9,9 +9,11 @@ import Icon from "@/app/ui/Icon";
 import type { FilingType } from "@/app/lib/proto";
 import { OFFER, owesTenKOrMore } from "@/app/lib/sample";
 import { Field, aria } from "../_components/AuthShell";
+import AddressInput from "../_components/AddressInput";
 import SignaturePad, { type Signature } from "../_components/SignaturePad";
 import { formatDOB, formatEIN, formatPhone, formatSSN, ssnLast4, US_STATES } from "../_components/format";
 import auth from "../_components/auth.module.css";
+import f from "../_components/funnel.module.css";
 import {
   detailsSchema,
   ENTITY,
@@ -294,7 +296,20 @@ export function StepDetails({
         </legend>
         <div className="form-grid">
           <Field id="street" label="Street address" error={e("street")} className="span-2">
-            <input className="input" autoComplete="address-line1" {...aria("street", e("street"))} {...register("street")} />
+            <AddressInput
+              className="input"
+              autoComplete="address-line1"
+              {...aria("street", e("street"))}
+              reg={register("street")}
+              onPick={(a) => {
+                const opts = { shouldValidate: true, shouldDirty: true };
+                setValue("street", a.street, opts);
+                if (a.city) setValue("city", a.city, opts);
+                if (US_STATES.includes(a.state)) setValue("state", a.state, opts);
+                if (a.zip) setValue("zip", a.zip, opts);
+                document.getElementById("apt")?.focus();
+              }}
+            />
           </Field>
           <Field id="apt" label={<>Apt, suite <span style={{ fontWeight: 400, color: "var(--ink-3)" }}>(optional)</span></>}>
             <input className="input" autoComplete="address-line2" id="apt" {...register("apt")} />
@@ -715,34 +730,44 @@ export function StepDone({ filing, details, owedRange }: { filing: FilingType; d
       </div>
       <Head title={details.firstName ? `You're all set, ${details.firstName}` : "You're all set"}>
         {expedite ? (
-          <>Your signed Form 8821 is in and your free report is on its way. Before you go, there&apos;s one thing worth a look.</>
+          <>Your Form 8821 is in and your free report is on its way.</>
         ) : (
           <>Your signed Form 8821 is in. There&apos;s nothing else you need to do — here&apos;s what happens next.</>
         )}
       </Head>
 
       {expedite && (
-        <section className={s.offer} aria-labelledby="offer-title">
-          <div className={s.offerHead}>
-            <span className="chip chip-amber">Based on your answers</span>
-            <span className={s.offerPrice}>
-              <b>{OFFER.priceLabel}</b> one-time
+        <section className={`${f.hot} ${s.offer}`} aria-labelledby="offer-title">
+          <div className={f.hotHead}>
+            <span className={f.hotFlag}>
+              <i aria-hidden="true" /> Time-sensitive
+            </span>
+            <span className={f.hotPrice}>
+              <b>{OFFER.expedite.priceLabel}</b>
+              <small>one-time</small>
             </span>
           </div>
-          <h2 id="offer-title" className={s.offerTitle}>
-            You may be in active collection status
+          <h2 id="offer-title" className={f.hotTitle}>
+            You may already be in IRS collection
           </h2>
-          <p className={s.offerText}>
-            You told us you owe {optLabel("owed", owedRange ?? "").toLowerCase()}. Balances that size often draw collection
-            notices. For {OFFER.priceLabel}, a tax specialist can start a request for a temporary collections hold and get on a call with you to plan next
-            steps — before your transcripts are even in.
+          <p className={f.hotText}>
+            You told us you owe <b>{optLabel("owed", owedRange ?? "").replace(/^More/, "more")}</b>. A final notice gives you 30 days before the IRS
+            can levy. Don&apos;t wait on your transcripts.
           </p>
-          <div className="btn-row" style={{ marginTop: 20 }}>
-            <Link href="/expedite" className="btn btn-primary btn-lg">
-              See how expediting works <Icon name="arrow" />
+          <ul className={f.hotGets}>
+            {OFFER.expedite.includes.map((t) => (
+              <li key={t}>
+                <Icon name="check" size={15} />
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+          <div className={f.hotActions}>
+            <Link href="/expedite" className={`btn btn-lg ${f.hotCta}`}>
+              Expedite my case for {OFFER.expedite.priceLabel} <Icon name="arrow" />
             </Link>
-            <Link href="/dashboard" className="btn btn-quiet btn-lg">
-              Continue with my free report
+            <Link href="/dashboard" className={f.hotSkip}>
+              No thanks, continue free
             </Link>
           </div>
         </section>

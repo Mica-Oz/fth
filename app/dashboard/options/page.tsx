@@ -42,7 +42,7 @@ export default function OptionsPage() {
           <h2 className="h2">Your options</h2>
           <p>
             {personal
-              ? "What the IRS offers people in your situation, and how likely each one is for you. These are estimates from your transcripts, not IRS decisions. Your strategy meeting turns them into a plan."
+              ? "What the IRS offers people in your situation, and how likely each one is for you. These are estimates from your transcripts, not IRS decisions. Your strategy call turns them into a plan."
               : "The main ways the IRS lets people resolve a balance, in plain English. Which ones fit you depends on your transcripts and finances."}
           </p>
         </div>

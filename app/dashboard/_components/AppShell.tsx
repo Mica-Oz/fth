@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { Mark } from "@/app/ui/Logo";
 import Icon from "@/app/ui/Icon";
 import { useFth } from "@/app/lib/fth";
-import { specialist, type Stage } from "@/app/lib/sample";
+import { OFFER, specialist, type Stage } from "@/app/lib/sample";
 import s from "./shell.module.css";
 
 const NAV = [
@@ -39,12 +39,12 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
     const qs = new URLSearchParams(window.location.search);
     const q = qs.get("stage") as Stage | null;
     if (q && STAGE_IDS.includes(q)) demo.set({ stage: q, signedIn: true, phoneVerified: true });
-    // ?paid=expedite|unlock|none and ?meeting=1|0 preview the $89 purchase states.
+    // ?paid=expedite|unlock|none and ?meeting=1|0 preview the paid purchase states.
     const paid = qs.get("paid");
     if (paid === "none") demo.set({ purchase: null, consult: null, hold: null });
     if (paid === "expedite" || paid === "unlock")
       demo.set({
-        purchase: { plan: paid, amount: 89, paidAt: "2026-12-04T15:20:00.000Z", cardLast4: "4242", receiptId: paid === "expedite" ? "FTH-R-10482" : "FTH-R-10483" },
+        purchase: { plan: paid, amount: OFFER[paid].price, paidAt: "2026-12-04T15:20:00.000Z", cardLast4: "4242", receiptId: paid === "expedite" ? "FTH-R-10482" : "FTH-R-10483" },
         hold: paid === "expedite" ? "requested" : null,
       });
     const meet = qs.get("meeting");
@@ -98,7 +98,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
             <small>Your {specialist.title.toLowerCase()}</small>
           </div>
         </div>
-        <p>Questions about your case? Marcus reviews every report personally.</p>
+        <p>Questions about your case? James reviews every report personally.</p>
         <div className={s.agentBtns}>
           <Link href="/dashboard/messages" className="btn btn-ghost btn-sm">
             <Icon name="chat" /> Message

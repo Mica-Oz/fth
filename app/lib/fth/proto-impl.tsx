@@ -13,10 +13,11 @@ const ok = <T extends object>(x?: T) => ({ ok: true as const, ...(x ?? ({} as T)
 /* ---------- prototype schedule (stand-in for Resolve's availability) ---------- */
 const SLOTS = ["9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM"];
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-function businessDays(n = 10) {
+/** Weekdays within the next 7 days: strategy calls can be booked at most a week out. */
+function businessDays(horizon = 7) {
   const out: string[] = [];
   const d = new Date();
-  while (out.length < n) {
+  for (let i = 0; i < horizon; i++) {
     d.setDate(d.getDate() + 1);
     if (d.getDay() !== 0 && d.getDay() !== 6) out.push(iso(d));
   }
@@ -33,7 +34,7 @@ export function protoAvailability(): Availability {
   return {
     timezone: "America/Chicago",
     days,
-    slots: days.flatMap((day) => SLOTS.map((label) => ({ start: `${day} ${label}`, day, label, specialistId: "marcus-kaplan", off: taken(day, label) }))),
+    slots: days.flatMap((day) => SLOTS.map((label) => ({ start: `${day} ${label}`, day, label, specialistId: "james-grant", off: taken(day, label) }))),
   };
 }
 
@@ -128,7 +129,7 @@ export function ProtoFth({ children }: { children: React.ReactNode }) {
       async startCheckout(plan, card) {
         await wait(1400);
         set({
-          purchase: { plan, amount: OFFER.price, paidAt: new Date().toISOString(), cardLast4: card?.last4 ?? "4242", receiptId: receiptId() },
+          purchase: { plan, amount: OFFER[plan].price, paidAt: new Date().toISOString(), cardLast4: card?.last4 ?? "4242", receiptId: receiptId() },
           ...(plan === "expedite" ? { hold: "requested" as const } : {}),
         });
         return ok();

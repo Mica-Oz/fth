@@ -40,7 +40,7 @@ function Redact({ text = "$0,000.00", dark = false }: { text?: string; dark?: bo
 export function Tier({ full, dark = false }: { full: boolean; dark?: boolean }) {
   return full ? (
     <span className={`chip ${dark ? "chip-blue-d" : "chip-blue"}`}>
-      <Icon name="lock" /> Full report, $89
+      <Icon name="lock" /> Full report, $49
     </span>
   ) : (
     <span className={`chip ${dark ? "chip-sky-d" : "chip-mint"}`}>
@@ -478,7 +478,7 @@ const OPT_ICON: Record<string, string> = { ia: "calendar", fta: "scale", oic: "d
 
 export function NextSteps({
   ctaHref,
-  ctaLabel = "Book your strategy meeting",
+  ctaLabel = "Book your strategy call",
   moreHref,
   tier = false,
   data = SAMPLE_REPORT,

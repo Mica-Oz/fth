@@ -1,5 +1,5 @@
 /**
- * $89 product building blocks: the unlock panel, the strategy meeting card
+ * Paid product building blocks: the unlock panel, the strategy call card
  * and the collections-hold status. Pure (no hooks); callers pass proto state.
  */
 import Link from "next/link";
@@ -22,7 +22,7 @@ export function UnlockPanel({ compact = false, dark = false, id }: { compact?: b
           <h3 className={p.unlockH}>{OFFER.unlock.headline}</h3>
           <p className={p.unlockSub}>
             {compact
-              ? "Every year in detail, your notices and options, plus a strategy meeting with a tax specialist."
+              ? "Every year in detail, your notices and options, plus a strategy call with a tax specialist."
               : "Your free report shows where you stand. The full report shows why, and what to do next."}
           </p>
         </div>
@@ -39,7 +39,7 @@ export function UnlockPanel({ compact = false, dark = false, id }: { compact?: b
       )}
       <div className={p.unlockAct}>
         <Link href={UNLOCK_HREF} className="btn btn-primary">
-          Unlock for {OFFER.priceLabel} <Icon name="arrow" />
+          Unlock for {OFFER.unlock.priceLabel} <Icon name="arrow" />
         </Link>
         <p className="fine">{OFFER.unlockFine}</p>
       </div>
@@ -50,7 +50,7 @@ export function UnlockPanel({ compact = false, dark = false, id }: { compact?: b
 const dayLabel = (iso: string) =>
   new Date(iso.slice(0, 10) + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 
-/** Strategy meeting: booked details, or a link to /book. */
+/** Strategy call: booked details, or a link to /book. */
 export function MeetingCard({ consult, wide = false, phone = taxpayer.phone }: { consult: Consult | null; wide?: boolean; phone?: string }) {
   const className = wide ? p.wide : "";
   if (consult)
@@ -62,7 +62,7 @@ export function MeetingCard({ consult, wide = false, phone = taxpayer.phone }: {
           </span>
           <div>
             <h3 id="meet-h" className={p.cardH}>
-              Your strategy meeting
+              Your strategy call
             </h3>
             <p className={p.cardSub}>We sent a confirmation by text and email.</p>
           </div>
@@ -105,7 +105,7 @@ export function MeetingCard({ consult, wide = false, phone = taxpayer.phone }: {
         </span>
         <div>
           <h3 id="meet-h" className={p.cardH}>
-            Book your strategy meeting
+            Book your strategy call
           </h3>
           <p className={p.cardSub}>
             Included with your purchase. 30 minutes by phone with {specialist.name}, {specialist.title}, to go through your report and plan next

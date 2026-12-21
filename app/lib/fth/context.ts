@@ -48,11 +48,11 @@ export interface Fth {
   /** Live: stores a file (e.g. an IRS notice) on the case. Prototype: not used (page keeps a local list). */
   uploadDocument(file: File): Promise<Result>;
 
-  /* ---- $89 + strategy call ---- */
+  /* ---- paid plans + strategy call ---- */
   /** Live: redirects to the hosted payment page (resolves only on error). Prototype: records the purchase. */
   startCheckout(plan: Plan, card?: { last4: string }): Promise<Result>;
   availability(): Promise<Result<{ availability: Availability }>>;
-  book(input: { start: string; specialistId: string; method: "phone" | "video"; day: string; label: string }): Promise<Result>;
+  book(input: { start: string; specialistId: string; method: "phone"; day: string; label: string }): Promise<Result>;
   cancelBooking(): Promise<Result>;
 
   refresh(): Promise<void>;

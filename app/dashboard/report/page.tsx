@@ -59,16 +59,16 @@ export default function ReportPage() {
             </span>
           </div>
           <a href="#unlock" className="btn btn-primary btn-sm">
-            Unlock for {OFFER.priceLabel}
+            Unlock for {OFFER.unlock.priceLabel}
           </a>
         </div>
       )}
-      <ReportHeader actions={<ReportActions share={ready} />} sample={!ready} locked={!paid} data={data} />
+      <ReportHeader actions={<ReportActions download={ready && paid} />} sample={!ready} locked={!paid} data={data} />
       <ReportBody
         data={data}
         locked={!paid}
         ctaHref={p.consult ? undefined : "/book"}
-        ctaLabel="Book your strategy meeting"
+        ctaLabel="Book your strategy call"
         moreHref="/dashboard/options"
         aside={ready && paid ? <MeetingCard consult={p.consult} wide phone={p.user.phone || undefined} /> : undefined}
       />

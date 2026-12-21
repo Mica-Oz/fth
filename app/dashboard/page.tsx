@@ -107,7 +107,7 @@ function SpecialistCard() {
         </div>
       </div>
       <p className={a.agentText}>
-        Marcus reviews your transcripts and is your contact for questions about
+        James reviews your transcripts and is your contact for questions about
         the report or your options.
       </p>
       <div className="btn-row">
@@ -132,7 +132,7 @@ const WAIT = [
     s: (
       <>
         Upload them in <Link href="/dashboard/documents">Documents</Link> so
-        Marcus can match them to your transcripts.
+        James can match them to your transcripts.
       </>
     ),
   },
@@ -159,7 +159,7 @@ const WAIT = [
   {
     id: "number",
     t: `Save our number, ${specialist.phone}`,
-    s: <>So you recognize the call if Marcus needs to reach you.</>,
+    s: <>So you recognize the call if James needs to reach you.</>,
   },
 ];
 
@@ -286,7 +286,7 @@ export default function Overview() {
                   Re-sign Form 8821 <Icon name="arrow" />
                 </Link>
                 <Link href="/dashboard/messages" className="btn btn-secondary">
-                  Ask Marcus
+                  Ask James
                 </Link>
               </div>
             </div>
@@ -510,7 +510,7 @@ function Ready({ paid, consult, m, phone }: { paid: boolean; consult: Consult | 
           <div className={a.spotUnlock}>
             <div>
               <b>
-                {OFFER.unlock.headline} + a strategy meeting with a tax
+                {OFFER.unlock.headline} + a strategy call with a tax
                 specialist
               </b>
               <p>
@@ -520,7 +520,7 @@ function Ready({ paid, consult, m, phone }: { paid: boolean; consult: Consult | 
               
             </div>
             <Link href={UNLOCK_HREF} className="btn btn-primary btn-lg">
-              Unlock for {OFFER.priceLabel} <Icon name="arrow" />
+              Unlock for {OFFER.unlock.priceLabel} <Icon name="arrow" />
             </Link>
             <p className={a.spotFine}>{OFFER.unlockFine}</p>
           </div>
@@ -538,7 +538,7 @@ function Ready({ paid, consult, m, phone }: { paid: boolean; consult: Consult | 
                 <div>
                   <b>
                     {paid
-                      ? "Read your report and Marcus's summary"
+                      ? "Read your report and James's summary"
                       : "Read your free report"}
                   </b>
                   <small>
@@ -559,8 +559,8 @@ function Ready({ paid, consult, m, phone }: { paid: boolean; consult: Consult | 
                   <div>
                     <b>
                       {consult
-                        ? "Strategy meeting booked"
-                        : "Book your strategy meeting"}
+                        ? "Strategy call booked"
+                        : "Book your strategy call"}
                     </b>
                     <small>
                       {consult
@@ -575,9 +575,9 @@ function Ready({ paid, consult, m, phone }: { paid: boolean; consult: Consult | 
               ) : (
                 <li>
                   <div>
-                    <b>Unlock your full report and a strategy meeting</b>
+                    <b>Unlock your full report and a strategy call</b>
                     <small>
-                      {OFFER.priceLabel}, one time. Every year in detail, your
+                      {OFFER.unlock.priceLabel}, one time. Every year in detail, your
                       options, and a call with a tax specialist.
                     </small>
                   </div>

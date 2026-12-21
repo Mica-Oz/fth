@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import Icon from "@/app/ui/Icon";
 import { useFth } from "@/app/lib/fth";
-import { documents } from "@/app/lib/sample";
+import { documents, OFFER } from "@/app/lib/sample";
+import { UNLOCK_HREF } from "../_components/Paid";
 import a from "../_components/app.module.css";
 import d from "./page.module.css";
 
@@ -31,6 +32,8 @@ export default function DocumentsPage() {
           .filter((x) => (stage === "received" || stage === "resign" ? x.kind === "Signed" : true))
           .map((x) => (x.kind === "Report" && stage !== "ready" ? { ...x, pending: true } : x));
   const list = [...uploads, ...base];
+  // the report file comes with the paid full report; the free summary is view-only on the Report page
+  const lockedDoc = (x: Doc) => x.kind === "Report" && !x.pending && !fth.purchase;
 
   const add = async (files: FileList | null) => {
     if (!files?.length) return;
@@ -100,6 +103,10 @@ export default function DocumentsPage() {
                   <div className={d.acts}>
                     {x.pending ? (
                       <span className={d.na}>Not ready yet</span>
+                    ) : lockedDoc(x) ? (
+                      <Link href={UNLOCK_HREF} className="btn btn-primary btn-sm">
+                        <Icon name="lock" /> Unlock for {OFFER.unlock.priceLabel}
+                      </Link>
                     ) : (
                       <>
                         {x.href ? (
@@ -145,7 +152,7 @@ export default function DocumentsPage() {
           <section className={`${a.card} ${a.cardPad}`}>
             <h3 className="h4">Upload an IRS notice</h3>
             <p className="small" style={{ marginTop: 6 }}>
-              Got a letter from the IRS? Add a photo or PDF and Marcus will match it to your transcripts. Look for the notice number in the top or
+              Got a letter from the IRS? Add a photo or PDF and James will match it to your transcripts. Look for the notice number in the top or
               bottom right corner, such as CP504 or LT11.
             </p>
             <label
@@ -172,7 +179,7 @@ export default function DocumentsPage() {
               <div className="notice notice-mint" style={{ marginTop: 14 }}>
                 <Icon name="check" />
                 <span>
-                  {uploads.length + sent} {uploads.length + sent === 1 ? "file" : "files"} uploaded. Marcus will review{" "}
+                  {uploads.length + sent} {uploads.length + sent === 1 ? "file" : "files"} uploaded. James will review{" "}
                   {uploads.length + sent === 1 ? "it" : "them"} within one business day.
                 </span>
               </div>

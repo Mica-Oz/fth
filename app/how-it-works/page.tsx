@@ -228,7 +228,7 @@ export default function HowItWorks() {
               </div>
               <p>
                 Shown with our sample taxpayer, {taxpayer.fullName}. Your report has the same parts, filled in from your own
-                transcripts. The record, total balance and compliance status are free; the rest comes with the optional {OFFER.priceLabel}.
+                transcripts. The record, total balance and compliance status are free; the rest comes with the optional {OFFER.unlock.priceLabel}.
               </p>
             </div>
 
@@ -249,7 +249,7 @@ export default function HowItWorks() {
 
               <article className={s.part}>
                 <div className={s.partCopy}>
-                  <div className={s.partChips}><span className="chip chip-mint">Total free</span> <span className="chip chip-neutral">Breakdown with $89</span></div>
+                  <div className={s.partChips}><span className="chip chip-mint">Total free</span> <span className="chip chip-neutral">Breakdown with $49</span></div>
                   <h3 className="h3">Balance, broken down</h3>
                   <p className="body">
                     What you owe in total, split into tax, penalties and interest — the split matters, because penalties can sometimes be
@@ -274,7 +274,7 @@ export default function HowItWorks() {
 
               <article className={s.part}>
                 <div className={s.partCopy}>
-                  <div className={s.partChips}><span className="chip chip-neutral">With $89</span></div>
+                  <div className={s.partChips}><span className="chip chip-neutral">With $49</span></div>
                   <h3 className="h3">Collection deadlines</h3>
                   <p className="body">
                     The IRS generally has ten years from assessment to collect — the Collection Statute Expiration Date, or CSED. We
@@ -304,7 +304,7 @@ export default function HowItWorks() {
 
               <article className={s.part}>
                 <div className={s.partCopy}>
-                  <div className={s.partChips}><span className="chip chip-neutral">With $89</span></div>
+                  <div className={s.partChips}><span className="chip chip-neutral">With $49</span></div>
                   <h3 className="h3">Notices on file</h3>
                   <p className="body">
                     The most recent IRS notice and what it means. Some notices are routine; others, like a notice of intent to levy, have a
@@ -333,7 +333,7 @@ export default function HowItWorks() {
 
               <article className={s.part}>
                 <div className={s.partCopy}>
-                  <div className={s.partChips}><span className="chip chip-mint">Compliance status free</span> <span className="chip chip-neutral">Full summary with $89</span></div>
+                  <div className={s.partChips}><span className="chip chip-mint">Compliance status free</span> <span className="chip chip-neutral">Full summary with $49</span></div>
                   <h3 className="h3">A plain-English summary</h3>
                   <p className="body">
                     A short note from the enrolled agent who reviewed your report: what stands out, what&apos;s urgent, and what usually comes
@@ -371,8 +371,8 @@ export default function HowItWorks() {
                 <h2 className="h1">Free to see where you stand</h2>
               </div>
               <p>
-                No card is needed for the free report. After you sign up you can add the full detail and a strategy meeting for a one-time{" "}
-                {OFFER.priceLabel}, or skip it. Either way, nothing renews.
+                No card is needed for the free report. After you sign up you can add the full detail and a strategy call for a one-time{" "}
+                {OFFER.unlock.priceLabel}, or skip it. Either way, nothing renews.
               </p>
             </div>
             <div className={s.price}>
@@ -397,18 +397,17 @@ export default function HowItWorks() {
                   <span className="tile-label">{OFFER.unlock.name}</span>
                   <span className="chip chip-neutral">Optional</span>
                 </div>
-                <div className={s.priceAmt}>{OFFER.priceLabel}<small>one-time</small></div>
+                <div className={s.priceAmt}>{OFFER.unlock.priceLabel}<small>one-time</small></div>
                 <ul className={s.priceList}>
                   {OFFER.unlock.includes.map((x) => (
                     <li key={x}><Icon name="check" size={16} /> <span>{x}</span></li>
                   ))}
-                  <li>
-                    <Icon name="check" size={16} />{" "}
-                    <span>If you owe $10,000 or more: a request for a temporary collections hold, started by a tax specialist</span>
-                  </li>
                 </ul>
                 <div style={{ marginTop: "auto" }}>
-                  <p className="small">Offered after you sign up. You can decline and keep the free report.</p>
+                  <p className="small">
+                    Offered after you sign up. You can decline and keep the free report. Owe $10,000 or more? An optional {OFFER.expedite.priceLabel}{" "}
+                    expedited review adds a request for a temporary collections hold.
+                  </p>
                   <p className="fine" style={{ marginTop: 10 }}>{OFFER.fine}</p>
                 </div>
               </div>
@@ -484,7 +483,7 @@ export default function HowItWorks() {
               <span className="eyebrow">After your report</span>
               <h2 className="h1">The report is yours, whatever you decide</h2>
               <p className="lede" style={{ marginTop: 18 }}>
-                Many people just want to know where they stand. If you want help, a strategy meeting with a tax specialist is the first
+                Many people just want to know where they stand. If you want help, a strategy call with a tax specialist is the first
                 step, and Legal Tax Defense quotes any resolution plan separately, before anything starts.
               </p>
               <div className={s.next}>
@@ -495,7 +494,7 @@ export default function HowItWorks() {
                 </Link>
                 <Link href="/faq#pricing">
                   <b>Pricing questions</b>
-                  <span>What&apos;s free, what the {OFFER.priceLabel} covers, and holds</span>
+                  <span>What&apos;s free, what the paid options cover, and holds</span>
                   <Icon name="arrow" />
                 </Link>
               </div>

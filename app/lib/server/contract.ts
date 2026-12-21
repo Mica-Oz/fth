@@ -93,7 +93,7 @@ export const CheckoutRequest = z.object({
 export const CreateBookingRequest = z.object({
   specialistId: Id,
   start: IsoDateTime,
-  method: z.enum(["phone", "video"]).default("phone"),
+  method: z.enum(["phone"]).default("phone"),
   idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{8,100}$/),
 });
 export const CancelBookingRequest = z.object({ reason: z.string().max(500).optional() });

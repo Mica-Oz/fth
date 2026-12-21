@@ -7,7 +7,7 @@ import s from "../contact.module.css";
 
 type Mode = "message" | "consult";
 
-const TOPICS = ["My report or request status", "Signing Form 8821", "Tax resolution", "The $89 report and strategy meeting", "My account or sign-in", "Something else"];
+const TOPICS = ["My report or request status", "Signing Form 8821", "Tax resolution", "The full report and strategy call", "My account or sign-in", "Something else"];
 
 export default function ContactForm({ initialMode = "message" }: { initialMode?: Mode }) {
   const [mode, setMode] = useState<Mode>(initialMode);
@@ -61,7 +61,7 @@ export default function ContactForm({ initialMode = "message" }: { initialMode?:
       </div>
       <p className="small" style={{ marginBottom: 22 }}>
         {mode === "consult"
-          ? "A short call to answer questions about your report or what to do next. Free, no obligation. Strategy meetings with a tax specialist are booked from your dashboard."
+          ? "A short call to answer questions about your report or what to do next. Free, no obligation. Strategy calls with a tax specialist are booked from your dashboard."
           : "We reply by email within one business day."}
       </p>
 

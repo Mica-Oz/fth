@@ -98,7 +98,7 @@ export default function MessagesPage() {
               </div>
             </div>
           ))}
-          {lastMine && <p className={m.sentNote}>Sent. Marcus usually replies within one business day.</p>}
+          {lastMine && <p className={m.sentNote}>Sent. James usually replies within one business day.</p>}
           <div ref={end} />
         </div>
 

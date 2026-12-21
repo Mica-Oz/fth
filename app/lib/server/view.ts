@@ -75,7 +75,7 @@ export function toConsult(bookings: Booking[], specialists: Record<string, strin
     date: zonedDay(b.start),
     time: `${zonedTime(b.start)} CT`,
     specialist: specialists[b.specialistId] ?? "Your tax specialist",
-    method: b.method,
+    method: "phone",
     bookingId: b.id,
     start: b.start,
   };

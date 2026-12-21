@@ -52,7 +52,7 @@ export default function DemoControls() {
               </button>
             ))}
           </div>
-          <p className={styles.demoLabel}>$89 purchase</p>
+          <p className={styles.demoLabel}>Paid purchase</p>
           <div className={styles.demoGrid}>
             <button aria-pressed={!p.purchase} onClick={() => p.set({ purchase: null, consult: null, hold: null })}>
               Not paid

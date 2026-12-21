@@ -88,34 +88,36 @@ export const totals = {
 };
 
 /**
- * The single paid product. Same $89 price in two contexts:
- * - expedite: offered right after the 8821 to people who report owing $10,000+
+ * The two paid products. Each is a one-time payment followed by booking a strategy call:
+ * - expedite ($89): offered right after the 8821 to people who report owing $10,000+
  *   (they may already be in active collection) — request a temporary collections hold
  *   and get a strategy call with a tax specialist, before transcripts arrive.
- * - unlock: offered on the dashboard once transcripts are in, to anyone who hasn't paid —
- *   unlock the full report and a strategy meeting with a tax specialist.
+ * - unlock ($49): offered on the dashboard once transcripts are in, to anyone who hasn't paid —
+ *   unlock the full report (the only way to see or download it) and a strategy call.
  * Copy must not promise outcomes: a hold is requested, not guaranteed.
  */
 export const OFFER = {
-  price: 89,
-  priceLabel: "$89",
   expedite: {
+    price: 89,
+    priceLabel: "$89",
     name: "Expedited review",
     headline: "You may already be in active collection",
     includes: [
-      "A tax specialist requests a temporary hold on IRS collection activity",
-      "A strategy call with a tax specialist, scheduled at a time you pick",
-      "Your full Tax History Report, as soon as transcripts arrive",
+      "Temporary collections hold requested with the IRS",
+      "30-minute strategy call with a tax specialist",
+      "Your full Tax History Report",
     ],
   },
   unlock: {
-    name: "Full report + strategy meeting",
+    price: 49,
+    priceLabel: "$49",
+    name: "Full report + strategy call",
     headline: "Unlock your full report",
     includes: [
       "Every year in detail: tax, penalties, interest and collection deadlines",
       "Notices on file and what each one means",
       "Your options and what you're likely eligible for",
-      "A strategy meeting with a tax specialist",
+      "A strategy call with a tax specialist",
     ],
   },
   /** Fine print for the unlock purchase (no hold involved). */
@@ -179,11 +181,11 @@ export const stages: { id: Exclude<Stage, "authorize" | "resign">; title: string
   { id: "ready", title: "Report ready", detail: "An enrolled agent reviews it, then it's yours.", date: "Est. Dec 10", statusId: 204 },
 ];
 
-export const specialist = { name: "Marcus Kaplan", title: "Enrolled Agent", initials: "MK", phone: "(888) 555-0142" };
+export const specialist = { name: "James Grant", title: "Enrolled Agent", initials: "JG", phone: "(888) 555-0142" };
 
 export const activity = [
   { when: "Dec 3, 2:14 PM", text: "Form 8821 faxed to the IRS. Confirmation 77-0391-2246." },
-  { when: "Dec 3, 9:02 AM", text: "Marcus Kaplan, EA was assigned to your case." },
+  { when: "Dec 3, 9:02 AM", text: "James Grant, EA was assigned to your case." },
   { when: "Dec 2, 6:41 PM", text: "Form 8821 signed and verified." },
   { when: "Dec 2, 6:30 PM", text: "Account created and phone verified." },
 ];
