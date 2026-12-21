@@ -69,3 +69,16 @@
   .expH { font-size: 22px; }
   .holdRow { grid-template-columns: 1fr; gap: 10px; }
 }
+
+/* $89 reminder on the dashboard (reuses the funnel's .hot card) */
+.remind { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 36px; align-items: center; margin-bottom: 20px; }
+.remindH { margin-top: 14px; }
+.remindGets { margin-top: 14px; }
+.remindSide { display: grid; gap: 14px; justify-items: start; min-width: 230px; }
+.remindNote { font-size: 13px; line-height: 1.45; color: var(--tx-2); max-width: 240px; }
+.remindFine { grid-column: 1 / -1; margin-top: 10px; }
+@media (max-width: 860px) {
+  .remind { grid-template-columns: 1fr; gap: 20px; }
+  .remindSide { min-width: 0; justify-items: stretch; }
+  .remindNote { max-width: none; }
+}

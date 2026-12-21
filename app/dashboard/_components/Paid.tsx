@@ -6,6 +6,7 @@ import Link from "next/link";
 import Icon from "@/app/ui/Icon";
 import { OFFER, specialist, taxpayer, fmtDate } from "@/app/lib/sample";
 import type { Consult, Purchase } from "@/app/lib/proto";
+import f from "@/app/(auth)/_components/funnel.module.css";
 import p from "./paid.module.css";
 
 export const UNLOCK_HREF = "/checkout?plan=unlock";
@@ -116,6 +117,50 @@ export function MeetingCard({ consult, wide = false, phone = taxpayer.phone }: {
       <Link href="/book" className={`btn btn-primary ${p.meetBtn}`}>
         Choose a time <Icon name="arrow" />
       </Link>
+    </section>
+  );
+}
+
+export const EXPEDITE_HREF = "/checkout?plan=expedite";
+
+/**
+ * The $89 offer again, for people who chose "continue free" on /expedite.
+ * Stays on the dashboard until they pay or their transcripts are in. Same
+ * card and wording as the offer page; no dismiss.
+ */
+export function ExpediteReminder() {
+  return (
+    <section className={`${f.hot} ${p.remind}`} aria-labelledby="remind-h">
+      <div className={p.remindMain}>
+        <span className={f.hotFlag}>
+          <i aria-hidden="true" /> Time-sensitive
+        </span>
+        <h3 id="remind-h" className={`${f.hotTitle} ${p.remindH}`}>
+          {OFFER.expedite.headline}
+        </h3>
+        <p className={f.hotText}>
+          Notices, levies and liens don&apos;t wait for your report. Add a specialist to your case now, before your transcripts arrive.
+        </p>
+        <ul className={`${f.hotGets} ${p.remindGets}`}>
+          {OFFER.expedite.includes.map((t) => (
+            <li key={t}>
+              <Icon name="check" size={15} />
+              <span>{t}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className={p.remindSide}>
+        <span className={f.hotPrice}>
+          <b>{OFFER.expedite.priceLabel}</b>
+          <small>one-time</small>
+        </span>
+        <Link href={EXPEDITE_HREF} className={`btn btn-lg ${f.hotCta}`}>
+          Expedite for {OFFER.expedite.priceLabel} <Icon name="arrow" />
+        </Link>
+        <small className={p.remindNote}>Then book your strategy call. Your free report is unaffected.</small>
+      </div>
+      <p className={`${f.hotFine} ${p.remindFine}`}>{OFFER.fine}</p>
     </section>
   );
 }

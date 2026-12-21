@@ -19,7 +19,7 @@ import type { Consult } from "@/app/lib/proto";
 import StageTracker, { doneThrough } from "./_components/StageTracker";
 import { yearsLabel, type ReportModel } from "./_components/reportData";
 import { useReport } from "./_components/useReport";
-import { ExpeditedBanner, MeetingCard, UNLOCK_HREF } from "./_components/Paid";
+import { ExpeditedBanner, ExpediteReminder, MeetingCard, UNLOCK_HREF } from "./_components/Paid";
 import a from "./_components/app.module.css";
 
 const headFor = (firstName: string): Record<Stage, { title: string; text: string }> => ({
@@ -307,7 +307,12 @@ export default function Overview() {
 
       {inFlight && (
         <>
-          {purchase && <ExpeditedBanner purchase={purchase} hold={hold} />}
+          {purchase ? (
+            <ExpeditedBanner purchase={purchase} hold={hold} />
+          ) : (
+            // declined (or never saw) the $89 offer: keep it here until transcripts are in; skip people who said they owe under $10k
+            fth.owedRange !== "lt10" && <ExpediteReminder />
+          )}
           <div className={`${a.card} ${a.trackerCard}`}>
             <div className={a.trackerTop}>
               <b>Request progress</b>
