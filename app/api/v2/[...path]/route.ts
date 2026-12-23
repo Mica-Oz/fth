@@ -491,6 +491,27 @@ const PUTS: Record<string, Handler> = {
 
 /* ====================================================================== */
 
+/**
+ * True when the browser's Origin is the host this request was addressed to. Behind a CDN/proxy
+ * (Amplify, CloudFront) `req.nextUrl` can carry the internal host, so compare against the Host and
+ * X-Forwarded-Host headers instead; a page on another site cannot set either.
+ */
+function sameOrigin(req: NextRequest): boolean {
+  const origin = req.headers.get("origin");
+  if (!origin) return true;
+  let host: string;
+  try {
+    host = new URL(origin).host.toLowerCase();
+  } catch {
+    return false;
+  }
+  const ours = [req.headers.get("x-forwarded-host"), req.headers.get("host"), req.nextUrl.host]
+    .flatMap((h) => (h ?? "").split(","))
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean);
+  return ours.includes(host);
+}
+
 function dispatch(table: Record<string, Handler>) {
   return async (req: NextRequest, { params }: { params: Promise<{ path: string[] }> }) => {
     if (!LIVE) return json({ ok: false, error: "Not available in prototype mode", code: "not_found" }, 404);
@@ -501,8 +522,7 @@ function dispatch(table: Record<string, Handler>) {
     if (!h) return json({ ok: false, error: "Not found", code: "not_found" }, 404);
     // same-origin check for state-changing calls (SameSite=Lax already blocks cross-site POST cookies)
     if (req.method !== "GET") {
-      const origin = req.headers.get("origin");
-      if (origin && origin !== req.nextUrl.origin) return json({ ok: false, error: "Bad origin", code: "forbidden" }, 403);
+      if (!sameOrigin(req)) return json({ ok: false, error: "Bad origin", code: "forbidden" }, 403);
     }
     return h(ctx);
   };
