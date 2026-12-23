@@ -7,7 +7,7 @@ frontend:
     build:
       commands:
         # Amplify gives server-side code only what is written here at build time.
-        - env | grep -e '^RESOLVE_API_URL=' -e '^RESOLVE_APP_KEY=' >> .env.production
+        - env | grep -e '^RESOLVE_API_URL=' -e '^RESOLVE_APP_KEY=' >> .env.production || true
         - npm run build
   artifacts:
     baseDirectory: .next
