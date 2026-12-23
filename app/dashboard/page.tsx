@@ -59,7 +59,7 @@ const NOW: Partial<Record<Stage, { title: string; text: string }>> = {
     text: "Your authorization was faxed to the IRS Central Authorization File on Dec 3. Once it's recorded, we pull transcripts for 2015 to 2024.",
   },
   transcripts: {
-    title: `${specialist.name}, EA, is reviewing your transcripts`,
+    title: `${specialist.name} is reviewing your transcripts`,
     text: "He's checking every year for balances, penalties, substitute returns and missing filings, and writing your plain-English summary.",
   },
 };
@@ -464,7 +464,7 @@ function Ready({ paid, consult, m, phone }: { paid: boolean; consult: Consult | 
         <div className={a.spotGrid}>
           <div>
             <span className="eyebrow" style={{ color: "var(--sky)" }}>
-              Reviewed by {specialist.name}, EA
+              Reviewed by {specialist.name}, {specialist.title}
             </span>
             <p style={{ fontSize: 13, fontWeight: 600, color: "var(--tx-3)" }}>
               Total balance owed

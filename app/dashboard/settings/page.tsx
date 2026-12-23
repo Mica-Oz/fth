@@ -12,7 +12,7 @@ import st from "./page.module.css";
 const PREFS = [
   { id: "status", t: "Case status updates", s: "When your request moves forward or needs attention" },
   { id: "report", t: "Report ready", s: "The moment your report has been reviewed" },
-  { id: "messages", t: "Messages from your agent", s: "New replies from James" },
+  { id: "messages", t: "Messages from James", s: "New replies from James" },
   { id: "news", t: "Tips and product news", s: "Occasional guides about IRS deadlines" },
 ];
 

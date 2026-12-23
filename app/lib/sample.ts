@@ -181,11 +181,11 @@ export const stages: { id: Exclude<Stage, "authorize" | "resign">; title: string
   { id: "ready", title: "Report ready", detail: "An enrolled agent reviews it, then it's yours.", date: "Est. Dec 10", statusId: 204 },
 ];
 
-export const specialist = { name: "James Grant", title: "Enrolled Agent", initials: "JG", phone: "(888) 555-0142" };
+export const specialist = { name: "James Grant", title: "Sr. Compliance Director", initials: "JG", phone: "(888) 555-0142" };
 
 export const activity = [
   { when: "Dec 3, 2:14 PM", text: "Form 8821 faxed to the IRS. Confirmation 77-0391-2246." },
-  { when: "Dec 3, 9:02 AM", text: "James Grant, EA was assigned to your case." },
+  { when: "Dec 3, 9:02 AM", text: "James Grant, Sr. Compliance Director, was assigned to your case." },
   { when: "Dec 2, 6:41 PM", text: "Form 8821 signed and verified." },
   { when: "Dec 2, 6:30 PM", text: "Account created and phone verified." },
 ];

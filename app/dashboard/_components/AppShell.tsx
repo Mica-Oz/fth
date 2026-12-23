@@ -95,7 +95,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
           <span className="avatar" style={{ width: 34, height: 34, fontSize: 12 }}>{specialist.initials}</span>
           <div>
             <b>{specialist.name}</b>
-            <small>Your {specialist.title.toLowerCase()}</small>
+            <small>{specialist.title}</small>
           </div>
         </div>
         <p>Questions about your case? James reviews every report personally.</p>

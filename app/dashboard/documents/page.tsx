@@ -57,7 +57,7 @@ export default function DocumentsPage() {
       <div className={a.head}>
         <div>
           <h2 className="h2">Documents</h2>
-          <p>Everything tied to your case, in one place. Files are encrypted and only you and your enrolled agent can see them.</p>
+          <p>Everything tied to your case, in one place. Files are encrypted and only you and your case team can see them.</p>
         </div>
       </div>
 

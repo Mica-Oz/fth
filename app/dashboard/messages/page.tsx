@@ -14,7 +14,7 @@ const SEED: Msg[] = [
     id: 1,
     from: "agent",
     when: "Dec 3, 9:05 AM",
-    text: `Hi ${taxpayer.firstName}, I'm ${specialist.name}, the enrolled agent assigned to your case. Your Form 8821 goes to the IRS today, and I'll review your transcripts as soon as they arrive.`,
+    text: `Hi ${taxpayer.firstName}, I'm ${specialist.name}, the ${specialist.title} assigned to your case. Your Form 8821 goes to the IRS today, and I'll review your transcripts as soon as they arrive.`,
   },
   {
     id: 2,
@@ -72,7 +72,7 @@ export default function MessagesPage() {
       <div className={a.head}>
         <div>
           <h2 className="h2">Messages</h2>
-          <p>A secure line to your enrolled agent. Replies usually arrive within one business day.</p>
+          <p>A secure line to James, your Sr. Compliance Director. Replies usually arrive within one business day.</p>
         </div>
       </div>
 
