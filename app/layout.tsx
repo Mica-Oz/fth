@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { FthProvider } from "@/app/lib/fth";
 import "./globals.css";
 
-const display = Inter_Tight({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--font-display", display: "swap" });
-const ui = Inter({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
+// Self-hosted (from @fontsource-variable) so builds don't depend on fetching Google Fonts.
+const display = localFont({ src: "../node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2", weight: "100 900", variable: "--font-display", display: "swap" });
+const ui = localFont({ src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2", weight: "100 900", variable: "--font-ui", display: "swap" });
+const mono = localFont({ src: "../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2", weight: "100 800", variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: "FreeTaxHistory — Your confidential IRS tax report", template: "%s · FreeTaxHistory" },
