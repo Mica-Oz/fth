@@ -40,7 +40,7 @@ function Redact({ text = "$0,000.00", dark = false }: { text?: string; dark?: bo
 export function Tier({ full, dark = false }: { full: boolean; dark?: boolean }) {
   return full ? (
     <span className={`chip ${dark ? "chip-blue-d" : "chip-blue"}`}>
-      <Icon name="lock" /> Full report, $49
+      <Icon name="lock" /> Full report, $89
     </span>
   ) : (
     <span className={`chip ${dark ? "chip-sky-d" : "chip-mint"}`}>

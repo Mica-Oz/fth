@@ -25,11 +25,11 @@ const FAQ = [
   },
   {
     q: "Is the report really free?",
-    a: "Yes. Your filing record, total balance and compliance status are free, with no card on file and nothing to cancel. An optional $49 adds the full year-by-year detail and a strategy call with a tax specialist.",
+    a: "Yes. Your filing record, total balance and compliance status are free, with no card on file and nothing to cancel. An optional $89 adds the full year-by-year detail and a strategy call with a tax specialist.",
   },
   {
-    q: "What's the $49 for?",
-    a: "It's optional and one-time. It unlocks every year in detail — tax, penalties, interest, notices and collection deadlines — plus a strategy call with a tax specialist. If you owe $10,000 or more, a separate $89 expedited review adds a request for a temporary collections hold. The IRS decides whether to grant a hold.",
+    q: "What's the $89 for?",
+    a: "It's optional and one-time. It unlocks every year in detail — tax, penalties, interest, notices and collection deadlines — plus a strategy call with a tax specialist. If you owe $10,000 or more, you can choose the expedited review for the same $89, which also adds a request for a temporary collections hold. The IRS decides whether to grant a hold.",
   },
   {
     q: "How long does it take?",

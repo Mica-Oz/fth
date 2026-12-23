@@ -92,7 +92,7 @@ export const totals = {
  * - expedite ($89): offered right after the 8821 to people who report owing $10,000+
  *   (they may already be in active collection) — request a temporary collections hold
  *   and get a strategy call with a tax specialist, before transcripts arrive.
- * - unlock ($49): offered on the dashboard once transcripts are in, to anyone who hasn't paid —
+ * - unlock ($89, the same price): offered on the dashboard once transcripts are in, to anyone who hasn't paid —
  *   unlock the full report (the only way to see or download it) and a strategy call.
  * Copy must not promise outcomes: a hold is requested, not guaranteed.
  */
@@ -109,8 +109,8 @@ export const OFFER = {
     ],
   },
   unlock: {
-    price: 49,
-    priceLabel: "$49",
+    price: 89,
+    priceLabel: "$89",
     name: "Full report + strategy call",
     headline: "Unlock your full report",
     includes: [

@@ -62,7 +62,7 @@ const SECTIONS: LegalSection[] = [
         </p>
         <p>
           We use your tax information to prepare and explain your report. If you ask for help resolving what it shows, we share it with our
-          resolution partner, Legal Tax Defense, so they can review your options. If you buy the optional $49 full report and strategy
+          resolution partner, Legal Tax Defense, so they can review your options. If you buy the optional $89 full report and strategy
           meeting, your payment is handled by a third-party payment processor under its own privacy terms.
         </p>
         <p>Your SSN is encrypted in transit and at rest, and is masked after you enter it.</p>

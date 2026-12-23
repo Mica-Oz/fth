@@ -249,7 +249,7 @@ export default function HowItWorks() {
 
               <article className={s.part}>
                 <div className={s.partCopy}>
-                  <div className={s.partChips}><span className="chip chip-mint">Total free</span> <span className="chip chip-neutral">Breakdown with $49</span></div>
+                  <div className={s.partChips}><span className="chip chip-mint">Total free</span> <span className="chip chip-neutral">Breakdown with $89</span></div>
                   <h3 className="h3">Balance, broken down</h3>
                   <p className="body">
                     What you owe in total, split into tax, penalties and interest — the split matters, because penalties can sometimes be
@@ -274,7 +274,7 @@ export default function HowItWorks() {
 
               <article className={s.part}>
                 <div className={s.partCopy}>
-                  <div className={s.partChips}><span className="chip chip-neutral">With $49</span></div>
+                  <div className={s.partChips}><span className="chip chip-neutral">With $89</span></div>
                   <h3 className="h3">Collection deadlines</h3>
                   <p className="body">
                     The IRS generally has ten years from assessment to collect — the Collection Statute Expiration Date, or CSED. We
@@ -304,7 +304,7 @@ export default function HowItWorks() {
 
               <article className={s.part}>
                 <div className={s.partCopy}>
-                  <div className={s.partChips}><span className="chip chip-neutral">With $49</span></div>
+                  <div className={s.partChips}><span className="chip chip-neutral">With $89</span></div>
                   <h3 className="h3">Notices on file</h3>
                   <p className="body">
                     The most recent IRS notice and what it means. Some notices are routine; others, like a notice of intent to levy, have a
@@ -333,7 +333,7 @@ export default function HowItWorks() {
 
               <article className={s.part}>
                 <div className={s.partCopy}>
-                  <div className={s.partChips}><span className="chip chip-mint">Compliance status free</span> <span className="chip chip-neutral">Full summary with $49</span></div>
+                  <div className={s.partChips}><span className="chip chip-mint">Compliance status free</span> <span className="chip chip-neutral">Full summary with $89</span></div>
                   <h3 className="h3">A plain-English summary</h3>
                   <p className="body">
                     A short note from the enrolled agent who reviewed your report: what stands out, what&apos;s urgent, and what usually comes
@@ -405,8 +405,8 @@ export default function HowItWorks() {
                 </ul>
                 <div style={{ marginTop: "auto" }}>
                   <p className="small">
-                    Offered after you sign up. You can decline and keep the free report. Owe $10,000 or more? An optional {OFFER.expedite.priceLabel}{" "}
-                    expedited review adds a request for a temporary collections hold.
+                    Offered after you sign up. You can decline and keep the free report. Owe $10,000 or more? For the same {OFFER.expedite.priceLabel},{" "}
+                    the expedited review also adds a request for a temporary collections hold.
                   </p>
                   <p className="fine" style={{ marginTop: 10 }}>{OFFER.fine}</p>
                 </div>

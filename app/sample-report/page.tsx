@@ -30,7 +30,7 @@ export default function SampleReportPage() {
             What your report <span className="grad-text">will show</span>
           </>
         }
-        lede="A complete report for Dana, a made-up client. The summary is free; the full detail and a strategy call are a one-time $49 unlock."
+        lede="A complete report for Dana, a made-up client. The summary is free; the full detail and a strategy call are a one-time $89 unlock."
       >
         <div className="btn-row">
           <Link href="/signup" className="btn btn-primary btn-lg">
@@ -82,7 +82,7 @@ export default function SampleReportPage() {
                 </p>
               </div>
               <p className={`fine ${s.tiersFine}`}>
-                Below is the full version so you can see everything, with each section labeled. The $49 unlock is a one-time payment.
+                Below is the full version so you can see everything, with each section labeled. The $89 unlock is a one-time payment.
               </p>
             </div>
             <ReportHeader sample tier actions={<ReportActions download={false} />} />

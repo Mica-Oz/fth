@@ -36,7 +36,7 @@ const GROUPS: Group[] = [
       },
       {
         q: "What does the report show?",
-        a: "Free: ten years of your IRS record (2015–2024) — which years are filed, unfiled or have a substitute return the IRS filed for you — plus your total balance and your compliance status. With the optional $49: your balance split into tax, penalties and interest for every year, the collection deadline (CSED) for each balance, notices on file, your likely options, and a strategy call with a tax specialist.",
+        a: "Free: ten years of your IRS record (2015–2024) — which years are filed, unfiled or have a substitute return the IRS filed for you — plus your total balance and your compliance status. With the optional $89: your balance split into tax, penalties and interest for every year, the collection deadline (CSED) for each balance, notices on file, your likely options, and a strategy call with a tax specialist.",
       },
       {
         q: "Is FreeTaxHistory part of the IRS?",
@@ -44,7 +44,7 @@ const GROUPS: Group[] = [
       },
       {
         q: "Other companies charge for this. Why would I use you?",
-        a: "Pulling and interpreting transcripts is real work, and some firms charge several hundred dollars for it. Your summary is free, the full detail and a strategy call are $49, and every report is still reviewed by an enrolled agent before you see it.",
+        a: "Pulling and interpreting transcripts is real work, and some firms charge several hundred dollars for it. Your summary is free, the full detail and a strategy call are $89, and every report is still reviewed by an enrolled agent before you see it.",
       },
     ],
   },
@@ -61,9 +61,9 @@ const GROUPS: Group[] = [
         q: "What are the paid options?",
         a: (
           <>
-            Both are optional and one-time. $49 unlocks your full report — every year in detail with tax, penalties, interest and collection deadlines, the notices on file, and your likely options — and
-            a strategy call with a tax specialist. If you tell us you owe $10,000 or more, you&apos;ll also be offered an $89 expedited review right after you sign
-            your 8821: it adds a request for a temporary collections hold, and includes the full report and the call. You can decline either and keep the free report.
+            Both are optional, one-time and $89. The full report unlock gives you your full report — every year in detail with tax, penalties, interest and collection deadlines, the notices on file, and your likely options — and
+            a strategy call with a tax specialist. If you tell us you owe $10,000 or more, you&apos;ll also be offered the expedited review right after you sign
+            your 8821: for the same $89 it adds a request for a temporary collections hold, and includes the full report and the call. You can decline either and keep the free report.
           </>
         ),
       },
@@ -179,7 +179,7 @@ const GROUPS: Group[] = [
       },
       {
         q: "How do I start?",
-        a: "Get your free report, then book a strategy call with a tax specialist (part of the optional $49 full report). If a resolution plan makes sense, it's quoted separately before anything starts.",
+        a: "Get your free report, then book a strategy call with a tax specialist (part of the optional $89 full report). If a resolution plan makes sense, it's quoted separately before anything starts.",
       },
     ],
   },
@@ -203,7 +203,7 @@ const GROUPS: Group[] = [
       },
       {
         q: "How do I download my report?",
-        a: "The free summary is view-only on your dashboard. Once you unlock the full report ($49, with a strategy call), open it and choose Download PDF. Your signed 8821 and fax confirmation are in Documents.",
+        a: "The free summary is view-only on your dashboard. Once you unlock the full report ($89, with a strategy call), open it and choose Download PDF. Your signed 8821 and fax confirmation are in Documents.",
       },
       {
         q: "How do I close my account?",
