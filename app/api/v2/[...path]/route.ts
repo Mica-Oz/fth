@@ -385,7 +385,7 @@ const POSTS: Record<string, Handler> = {
     if (!ctx.session) return needSession();
     const b = await body(ctx.req, z.object({ plan: C.Plan }));
     if (!b) return bad();
-    const origin = ctx.req.nextUrl.origin;
+    const origin = publicOrigin(ctx.req);
     try {
       const c = await myCase(ctx);
       if (!c) return json({ ok: false, error: "Sign your Form 8821 first, then you can add this.", code: "precondition_failed" }, 412);
@@ -510,6 +510,26 @@ function sameOrigin(req: NextRequest): boolean {
     .map((h) => h.trim().toLowerCase())
     .filter(Boolean);
   return ours.includes(host);
+}
+
+/**
+ * The address the visitor is using. Behind Amplify/CloudFront `req.nextUrl.origin` is the internal
+ * host, which the payment provider cannot send people back to. The Origin header has already passed
+ * `sameOrigin`; without one, fall back to the forwarded host.
+ */
+function publicOrigin(req: NextRequest): string {
+  const origin = req.headers.get("origin");
+  if (origin && sameOrigin(req)) {
+    try {
+      return new URL(origin).origin;
+    } catch {
+      /* fall through */
+    }
+  }
+  const host = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(",")[0]!.trim();
+  if (!host) return req.nextUrl.origin;
+  const local = /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host);
+  return `${local ? "http" : "https"}://${host}`;
 }
 
 function dispatch(table: Record<string, Handler>) {
