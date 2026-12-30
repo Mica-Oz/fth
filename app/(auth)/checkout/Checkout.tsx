@@ -8,6 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Icon from "@/app/ui/Icon";
 import { useFth, type Plan } from "@/app/lib/fth";
+import type { CardInput } from "@/app/lib/fth/card";
 import { OFFER, fmtDate, owesTenKOrMore } from "@/app/lib/sample";
 import AuthShell, { Assurances, Field, StripLine, Timeline, aria } from "../_components/AuthShell";
 import { digits, loadDraft, SIGNUP_KEY, type SignupDraft } from "../_components/format";
@@ -104,8 +105,8 @@ export default function Checkout() {
   const offer = plan ? OFFER[plan] : null;
   const cardVal = watch("card");
 
-  /** Prototype: records the purchase locally. Live: redirects to the payment partner's hosted page. */
-  const pay = async (card?: { last4: string }) => {
+  /** Prototype: records the purchase locally. Live: charges the card through the payment partner; the result comes straight back. */
+  const pay = async (card?: { last4: string; details?: CardInput }) => {
     if (!plan) return;
     setBusy(true);
     setPayError("");
@@ -118,7 +119,7 @@ export default function Checkout() {
     }
     router.push("/book?from=checkout");
   };
-  const onSubmit = (v: CardForm) => pay({ last4: digits(v.card).slice(-4) });
+  const onSubmit = (v: CardForm) => pay({ last4: digits(v.card).slice(-4), details: { name: v.name, number: digits(v.card), exp: v.exp, cvc: v.cvc, zip: v.zip } });
 
   const card = register("card");
   const exp = register("exp");
@@ -257,32 +258,8 @@ export default function Checkout() {
             </div>
           </section>
 
-          {live ? (
-            <div>
-              {payError && (
-                <div className="notice notice-rose" role="alert" style={{ marginTop: 24 }}>
-                  <Icon name="alert" />
-                  <span>{payError}</span>
-                </div>
-              )}
-              <button type="button" className="btn btn-primary btn-lg btn-block" style={{ marginTop: 24 }} disabled={busy} aria-live="polite" onClick={() => pay()}>
-                {busy ? (
-                  <>
-                    <span className={f.spin} aria-hidden="true" /> Opening secure checkout…
-                  </>
-                ) : (
-                  <>
-                    <Icon name="lock" /> Continue to secure payment
-                  </>
-                )}
-              </button>
-              <p className={f.secure}>
-                <Icon name="shieldCheck" size={16} />
-                <span>You&apos;ll enter your card on our payment partner&apos;s page; we never see or store your card number.</span>
-              </p>
-              <p className={`fine ${f.fine}`}>{plan === "unlock" ? OFFER.unlockFine : OFFER.fine}</p>
-            </div>
-          ) : (
+          <>
+          {!live && (
           <>
           <div className={f.wallets}>
             <button type="button" className={`${f.wallet} ${f.walletDark}`} disabled={busy} onClick={() => pay()} aria-label="Pay with Apple Pay">
@@ -304,6 +281,8 @@ export default function Checkout() {
           <div className={f.or}>
             <span>or pay with card</span>
           </div>
+          </>
+          )}
           <form onSubmit={handleSubmit(onSubmit)} noValidate aria-label="Card details">
             <fieldset className={f.fs} disabled={busy}>
               <legend className={f.legend}>
@@ -400,12 +379,11 @@ export default function Checkout() {
             </button>
             <p className={f.secure}>
               <Icon name="shieldCheck" size={16} />
-              <span>Payments are processed by our payment partner; we never store your full card number.</span>
+              <span>Your card goes straight to our payment partner over an encrypted connection; we never see or store your full card number.</span>
             </p>
             <p className={`fine ${f.fine}`}>{plan === "unlock" ? OFFER.unlockFine : OFFER.fine}</p>
           </form>
           </>
-          )}
 
           <p className={auth.alt}>
             Changed your mind? <Link href="/dashboard">Continue with my free report</Link>

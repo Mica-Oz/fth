@@ -2,6 +2,7 @@
 
 /** Live implementation of useFth(): everything goes through the BFF at /api/v2 (never Resolve Core directly). */
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { cardToken, type CardConfig } from "./card";
 import { FthContext, type Fth } from "./context";
 import type { Availability, FthUser, LiveSnapshot, ReportView, Result } from "./types";
 
@@ -158,7 +159,20 @@ export function LiveFth({ children }: { children: React.ReactNode }) {
         }
       },
 
-      startCheckout: async (plan) => {
+      startCheckout: async (plan, card) => {
+        if (card?.details) {
+          const cfg = await api<{ card: CardConfig | null }>("GET", "pay/card-config");
+          if (!cfg.ok) return cfg;
+          if (cfg.card) {
+            const tok = await cardToken(cfg.card, card.details);
+            if (!tok.ok) return { ok: false, error: tok.error, code: "card" };
+            const [firstName, ...rest] = card.details.name.trim().split(/\s+/);
+            const paid = await api("POST", "pay/card", { plan, token: { descriptor: tok.descriptor, value: tok.value }, firstName, lastName: rest.join(" ") || firstName, zip: card.details.zip });
+            if (!paid.ok && paid.code !== "conflict") return paid;
+            await refresh(); // the purchase is recorded: show it
+            return { ok: true };
+          }
+        }
         const r = await api<{ redirectUrl: string }>("POST", "checkout", { plan });
         if (!r.ok) return r;
         window.location.assign(r.redirectUrl);

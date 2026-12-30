@@ -17,7 +17,9 @@
  *   POST case/8821                sign + submit Form 8821 (Resolve fills, stores and faxes it)
  *   POST case/revoke-8821         records the revocation request (stub until Resolve has an endpoint)
  *   POST case/report-viewed
- *   POST checkout                 → { redirectUrl } (hosted payment page)
+ *   GET  pay/card-config          public values for the in-page card form
+ *   POST pay/card                 charge a one-time card token → ok, or why not
+ *   POST checkout                 → { redirectUrl } (hosted payment page, fallback)
  *   POST bookings | bookings/cancel
  *
  * Not part of the static prototype export (STATIC_EXPORT=1 deletes app/api).
@@ -141,6 +143,18 @@ const GETS: Record<string, Handler> = {
       return json({ ok: true, report: raw ? toReport(raw, c.taxpayer?.ssnLast4 ?? null) : null });
     } catch (e) {
       return fail(e, "general");
+    }
+  },
+
+  /** Public values for the in-page card form; `card: null` means use the hosted payment page. */
+  async "pay/card-config"(ctx) {
+    if (!ctx.session) return needSession();
+    try {
+      const r = await call<{ card: { provider: string; environment: string; apiLoginId: string; clientKey: string } | null }>(ctx, "GET", "/v1/payments/card-config");
+      return json({ ok: true, card: r.card });
+    } catch (e) {
+      if (e instanceof ResolveError) return json({ ok: true, card: null }); // fall back to the hosted page
+      return fail(e, "checkout");
     }
   },
 
@@ -398,6 +412,36 @@ const POSTS: Record<string, Handler> = {
       const r = await call<C.CheckoutResponse>(ctx, "POST", "/v1/checkout", req);
       if (!r.redirectUrl) return json({ ok: false, error: "Payments aren't available right now. Please try again later.", code: "provider_not_configured" }, 501);
       return json({ ok: true, redirectUrl: r.redirectUrl });
+    } catch (e) {
+      return fail(e, "checkout");
+    }
+  },
+
+  /** In-page card form: the browser sends a one-time token from the payment partner, never card numbers. */
+  async "pay/card"(ctx) {
+    if (!ctx.session) return needSession();
+    const b = await body(
+      ctx.req,
+      z.object({
+        plan: C.Plan,
+        token: z.object({ descriptor: z.string().min(1).max(100), value: z.string().min(1).max(8000) }),
+        firstName: z.string().trim().min(1).max(50),
+        lastName: z.string().trim().min(1).max(50),
+        zip: z.string().trim().regex(/^\d{5}$/),
+      }),
+    );
+    if (!b) return bad("Check your card details and try again.");
+    try {
+      const c = await myCase(ctx);
+      if (!c) return json({ ok: false, error: "Sign your Form 8821 first, then you can add this.", code: "precondition_failed" }, 412);
+      const r = await call<{ outcome: "approved" | "declined" | "held" | "error"; message: string }>(ctx, "POST", "/v1/payments/card", {
+        caseId: c.id,
+        plan: b.plan,
+        token: b.token,
+        billing: { firstName: b.firstName, lastName: b.lastName, zip: b.zip },
+      });
+      if (r.outcome === "approved") return json({ ok: true });
+      return json({ ok: false, error: r.message, code: r.outcome }, 402);
     } catch (e) {
       return fail(e, "checkout");
     }

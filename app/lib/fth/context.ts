@@ -3,6 +3,7 @@
 import { createContext } from "react";
 import type { ProtoState } from "@/app/lib/proto";
 import type { Availability, ActivityItem, Consult, DataMode, DocItem, FilingType, FthUser, Plan, Purchase, ReportView, Result, SignupInput, Stage } from "./types";
+import type { CardInput } from "./card";
 
 export interface Fth {
   mode: DataMode;
@@ -49,8 +50,12 @@ export interface Fth {
   uploadDocument(file: File): Promise<Result>;
 
   /* ---- paid plans + strategy call ---- */
-  /** Live: redirects to the hosted payment page (resolves only on error). Prototype: records the purchase. */
-  startCheckout(plan: Plan, card?: { last4: string }): Promise<Result>;
+  /**
+   * Live: charges the card through the in-page form (the card number goes from the browser straight
+   * to the payment partner); without card details, or if the partner has no in-page form, it
+   * redirects to the hosted payment page (resolves only on error). Prototype: records the purchase.
+   */
+  startCheckout(plan: Plan, card?: { last4: string; details?: CardInput }): Promise<Result>;
   availability(): Promise<Result<{ availability: Availability }>>;
   book(input: { start: string; specialistId: string; method: "phone"; day: string; label: string }): Promise<Result>;
   cancelBooking(): Promise<Result>;
