@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Icon from "@/app/ui/Icon";
 import { useFth, type Plan } from "@/app/lib/fth";
-import type { CardInput } from "@/app/lib/fth/card";
+import { preloadCard, type CardInput } from "@/app/lib/fth/card";
 import { OFFER, fmtDate, owesTenKOrMore } from "@/app/lib/sample";
 import AuthShell, { Assurances, Field, StripLine, Timeline, aria } from "../_components/AuthShell";
 import { digits, loadDraft, SIGNUP_KEY, type SignupDraft } from "../_components/format";
@@ -101,6 +101,10 @@ export default function Checkout() {
     const nm = `${su.firstName ?? ""} ${su.lastName ?? ""}`.trim();
     if (nm) setValue("name", nm);
   }, [proto.ready, proto.stage, proto.owedRange, plan, setValue]);
+
+  useEffect(() => {
+    if (live) preloadCard();
+  }, [live]);
 
   const offer = plan ? OFFER[plan] : null;
   const cardVal = watch("card");

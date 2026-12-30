@@ -54,7 +54,7 @@ function message(code: string): string {
   if (code === "E_WC_15") return "Check the security code on your card.";
   if (code === "E_WC_16") return "Check the billing ZIP code.";
   if (code === "E_WC_17") return "Check the name on the card.";
-  return "We couldn't read your card securely. Please try again.";
+  return `We couldn't read your card securely. You have not been charged. Please try again.${code ? ` (${code})` : ""}`;
 }
 
 export async function cardToken(cfg: CardConfig, card: CardInput): Promise<CardToken> {
@@ -65,23 +65,39 @@ export async function cardToken(cfg: CardConfig, card: CardInput): Promise<CardT
   } catch {
     return { ok: false, error: "The secure payment form couldn't load. Turn off any ad or script blocker for this page and try again." };
   }
-  return new Promise<CardToken>((resolve) => {
-    const timer = window.setTimeout(() => resolve({ ok: false, error: "The payment form took too long. You have not been charged. Please try again." }), 20000);
-    try {
-      accept.dispatchData(
-        {
-          authData: { clientKey: cfg.clientKey, apiLoginID: cfg.apiLoginId },
-          cardData: { cardNumber: card.number.replace(/\D/g, ""), month, year, cardCode: card.cvc, zip: card.zip, fullName: card.name.trim().slice(0, 64) },
-        },
-        (r) => {
+  const data = {
+    authData: { clientKey: cfg.clientKey, apiLoginID: cfg.apiLoginId },
+    cardData: { cardNumber: card.number.replace(/\D/g, ""), month, year, cardCode: card.cvc, zip: card.zip, fullName: card.name.trim().slice(0, 64) },
+  };
+  const once = () =>
+    new Promise<AcceptResponse | null>((resolve) => {
+      const timer = window.setTimeout(() => resolve(null), 20000);
+      try {
+        accept.dispatchData(data, (r) => {
           window.clearTimeout(timer);
-          if (r.messages.resultCode === "Ok" && r.opaqueData) resolve({ ok: true, descriptor: r.opaqueData.dataDescriptor, value: r.opaqueData.dataValue });
-          else resolve({ ok: false, error: message(r.messages.message[0]?.code ?? "") });
-        },
-      );
-    } catch {
-      window.clearTimeout(timer);
-      resolve({ ok: false, error: "We couldn't read your card securely. Please try again." });
+          resolve(r);
+        });
+      } catch {
+        window.clearTimeout(timer);
+        resolve(null);
+      }
+    });
+  // Accept.js answers E_WC_03 ("not loaded correctly") until its second file, AcceptCore.js, has
+  // arrived and replaced dispatchData. Give it a few seconds before giving up.
+  for (let attempt = 0; ; attempt++) {
+    const r = await once();
+    if (!r) return { ok: false, error: "The payment form took too long. You have not been charged. Please try again." };
+    if (r.messages.resultCode === "Ok" && r.opaqueData) return { ok: true, descriptor: r.opaqueData.dataDescriptor, value: r.opaqueData.dataValue };
+    const code = r.messages.message[0]?.code ?? "";
+    if (code === "E_WC_03" && attempt < 20) {
+      await new Promise((res) => window.setTimeout(res, 300));
+      continue;
     }
-  });
+    return { ok: false, error: message(code) };
+  }
+}
+
+/** Start loading the payment partner's script early, so it is ready by the time the form is submitted. */
+export function preloadCard(env: CardConfig["environment"] = "production") {
+  if (typeof window !== "undefined") void loadAccept(env).catch(() => {});
 }
