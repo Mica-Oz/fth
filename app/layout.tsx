@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { GoogleTagManager } from "@next/third-parties/google";
+import { GTM_ID } from "@/app/lib/track";
 import { FthProvider } from "@/app/lib/fth";
 import "./globals.css";
 
@@ -21,6 +23,8 @@ export const viewport: Viewport = { themeColor: "#060b24" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${display.variable} ${ui.variable} ${mono.variable}`}>
+      {/* Ad tracking on the live site only: not the shared prototype, not local development. */}
+      {process.env.STATIC_EXPORT !== "1" && process.env.NODE_ENV === "production" ? <GoogleTagManager gtmId={GTM_ID} /> : null}
       <body>
         {/* prototype mode also mounts the demo controls; live mode talks to Resolve Core via /api/v2 */}
         <FthProvider>{children}</FthProvider>

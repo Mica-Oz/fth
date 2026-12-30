@@ -11,6 +11,7 @@ import { EMPTY_DETAILS, EMPTY_FINANCE, SAMPLE_DETAILS, SAMPLE_FINANCE, type Deta
 import Preview8821 from "./Preview8821";
 import { StepDetails, StepDone, StepFiling, StepFinance, StepReview } from "./steps";
 import s from "./start.module.css";
+import { track } from "@/app/lib/track";
 
 const STEPS = ["Filing type", "Your details", "Financial snapshot", "Review & sign"];
 
@@ -66,6 +67,7 @@ export default function StartFlow() {
       }
     }
     setLoaded(true);
+    if (!(qStep >= 2 && qStep <= 5)) track("start_opened", {}, { oncePerSession: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [proto.ready, proto.filingType, loaded]);
 
@@ -95,6 +97,9 @@ export default function StartFlow() {
   );
 
   const go = (n: number) => {
+    if (n === 3 && step === 2) track("details_saved");
+    if (n === 4) track("review_opened", {}, { oncePerSession: true });
+    if (n === 5) track("form_signed");
     setStep(n);
     setMaxStep((m) => Math.max(m, Math.min(n, 4)));
     if (n < 5) persist({ step: n });

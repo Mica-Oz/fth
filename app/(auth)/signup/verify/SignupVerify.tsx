@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import AuthShell, { Assurances, StripLine, Timeline } from "../../_components/AuthShell";
 import VerifyCode, { WrongNumberLink } from "../../_components/VerifyCode";
 import s from "../../_components/auth.module.css";
+import { track } from "@/app/lib/track";
 
 export default function SignupVerify() {
   const router = useRouter();
@@ -38,7 +39,10 @@ export default function SignupVerify() {
     <AuthShell aside={aside} strip={<StripLine step="Step 2 of 3" title="Confirm your phone" note="Codes expire in 10 minutes" />}>
       <VerifyCode
         wrongNumber={<WrongNumberLink href="/signup" />}
-        onVerified={() => router.push("/start")}
+        onVerified={() => {
+          track("phone_verified");
+          router.push("/start");
+        }}
       />
     </AuthShell>
   );

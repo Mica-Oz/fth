@@ -13,6 +13,7 @@ import AuthShell, { Assurances, Field, StripLine, Timeline, aria } from "../_com
 import { digits, loadDraft, SIGNUP_KEY, type SignupDraft } from "../_components/format";
 import auth from "../_components/auth.module.css";
 import f from "../_components/funnel.module.css";
+import { track } from "@/app/lib/track";
 
 /* ---------- card helpers ---------- */
 const formatCard = (v: string) =>
@@ -108,6 +109,7 @@ export default function Checkout() {
     if (!plan) return;
     setBusy(true);
     setPayError("");
+    track("checkout_started", { plan });
     const r = await proto.startCheckout(plan, card);
     if (!r.ok) {
       setBusy(false);

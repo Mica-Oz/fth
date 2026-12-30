@@ -11,6 +11,7 @@ import { useFth } from "@/app/lib/fth";
 import AuthShell, { Assurances, Field, StripLine, Timeline, aria } from "../_components/AuthShell";
 import { digits, formatPhone, loadDraft, maskPhone, saveDraft, SIGNUP_KEY, type SignupDraft } from "../_components/format";
 import s from "../_components/auth.module.css";
+import { track } from "@/app/lib/track";
 
 const name = (label: string) =>
   z
@@ -106,6 +107,7 @@ export default function SignupForm() {
       setFormError(r.error);
       return;
     }
+    track("signup_submitted");
     router.push("/signup/verify");
   });
 

@@ -11,6 +11,7 @@ import AuthShell, { Assurances, Field, StripLine, Timeline } from "../_component
 import { formatPhone, loadDraft, SIGNUP_KEY, type SignupDraft } from "../_components/format";
 import auth from "../_components/auth.module.css";
 import f from "../_components/funnel.module.css";
+import { track } from "@/app/lib/track";
 
 const parse = (day: string) => new Date(`${day}T12:00:00`);
 const fmtDay = (day: string, opts: Intl.DateTimeFormatOptions) => parse(day).toLocaleDateString("en-US", opts);
@@ -77,6 +78,7 @@ export default function Book() {
     if (!proto.ready) return;
     const q = new URLSearchParams(window.location.search);
     setFromCheckout(q.get("from") === "checkout");
+    if (q.get("from") === "checkout" && proto.mode === "live") track("checkout_completed", {}, { oncePerSession: true });
     const demo = q.get("demo");
     const patch: Partial<ProtoState> | null =
       demo === "unpaid"
